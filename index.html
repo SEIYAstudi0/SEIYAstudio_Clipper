@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEIYA AI CLIPPER STUDIO v2.2 — Modern Corporate AI Command Center</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Three.js for 3D Isometric Corporate Office Cutaway -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#090a0d',
+                        carbon: '#111318',
+                        slatepanel: '#181b22',
+                        silverglow: '#f4f4f5',
+                        titanium: '#a1a1aa'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #090a0d;
+            color: #f4f4f5;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Modern Corporate Glass Panel */
+        .glass-panel {
+            background: rgba(17, 19, 24, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-panel-hover {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel-hover:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            transform: translateY(-1px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090a0d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #71717a;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-zinc-300/25 selection:text-white">
+
+    <!-- ==================== OWNER AUTHENTICATION GATE ==================== -->
+    <div id="auth-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/95 backdrop-blur-xl p-4">
+        <div class="glass-panel rounded-2xl max-w-md w-full p-8 border border-white/15 relative overflow-hidden">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-building-shield text-2xl text-zinc-100"></i>
+                </div>
+                <span class="text-[11px] font-mono uppercase tracking-widest text-zinc-300 bg-zinc-900 px-3 py-1 rounded-full border border-white/10">Single-Owner Private Cloud Office</span>
+                <h1 class="text-2xl font-bold text-white mt-3 tracking-tight">SEIYA AI CLIPPER STUDIO</h1>
+                <p class="text-xs text-zinc-400 mt-1">Modern Corporate AI Research & Clipping Script Office (v2.2)</p>
+            </div>
+
+            <form id="owner-login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Identitas Owner</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user-tie absolute left-3.5 top-3.5 text-zinc-400 text-sm"></i>
+                        <input type="text" id="owner-id-input" value="OWNER-SEIYA-01" required
+                            class="w-full bg-zinc-950 border border-zinc-800 focus:border-zinc-400 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white outline-none transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Passcode Akses / OWNER_AUTH_SECRET</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-key absolute left-3.5 top-3.5 text-zinc-400 text-sm"></i>
+                        <input type="password" id="owner-pass-input" value="seiya2026" required
+                            class="w-full bg-zinc-950 border border-zinc-800 focus:border-zinc-400 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white outline-none transition">
+                    </div>
+                    <p class="text-[11px] text-zinc-400 mt-1.5"><i class="fa-solid fa-circle-info text-zinc-400 mr-1"></i>Default lokal/preview: <code class="text-zinc-200 font-mono">seiya2026</code> (atau <code class="text-zinc-200 font-mono">OWNER_AUTH_SECRET</code> di Vercel).</p>
+                </div>
+
+                <button type="submit" class="w-full py-3 px-4 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Masuk ke Command Center</span>
+                </button>
+            </form>
+
+            <div class="mt-6 pt-4 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400 font-mono">
+                <span id="auth-backend-status">Backend: Memeriksa...</span>
+                <span>Mode: Manual Command</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM TOAST / MESSAGE BOX (NO ALERT()) ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ==================== MAIN APPLICATION SHELL ==================== -->
+    <div id="app-shell" class="hidden h-screen w-screen overflow-hidden flex flex-col lg:flex-row">
+        
+        <!-- MOBILE TOP HEADER -->
+        <header class="lg:hidden glass-panel border-b border-white/10 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+            <div class="flex items-center gap-2.5">
+                <button id="mobile-menu-btn" class="p-2 rounded-lg bg-zinc-900 text-zinc-200 hover:bg-zinc-800 cursor-pointer">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-950 font-black text-base">
+                    S
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold text-white tracking-wide">SEIYA AI STUDIO</h1>
+                    <span class="text-[10px] font-mono text-zinc-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> MANUAL COMMAND MODE
+                    </span>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span id="mobile-quota-badge" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/10 text-zinc-200 border border-white/15">0/10 Kuota</span>
+            </div>
+        </header>
+
+        <!-- SIDEBAR NAVIGATION (20 MANDATORY MENUS - BASE SHELL DESIGN) -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-carbon/95 backdrop-blur-xl border-r border-white/10 flex flex-col justify-between transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0 overflow-hidden">
+            <!-- Top Section: Brand + Clock/Quota -->
+            <div class="shrink-0">
+                <!-- Brand Header -->
+                <div class="px-3.5 py-2.5 border-b border-white/10 flex items-center justify-between gap-2">
+                    <div onclick="toggleSidebar()" title="Minimize / Expand Sidebar" class="flex items-center gap-2.5 min-w-0 cursor-pointer">
+                        <div class="w-8 h-8 rounded-lg bg-zinc-100 flex items-center justify-center text-zinc-950 font-black text-base shrink-0">
+                            S
+                        </div>
+                        <div class="sidebar-expanded-only truncate">
+                            <h2 class="text-xs font-extrabold text-white tracking-wider leading-tight">SEIYA AI</h2>
+                            <p class="text-[9px] font-mono text-zinc-400 tracking-widest">CLIPPER STUDIO v2.2</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleSidebar()" title="Minimize / Expand Panel Kiri" class="sidebar-expanded-only text-zinc-400 hover:text-white p-1.5 rounded-lg hover:bg-zinc-800 transition cursor-pointer shrink-0">
+                        <i class="fa-solid fa-angles-left text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Jakarta Clock & Daily Quota Pill -->
+                <div class="sidebar-expanded-only px-3.5 py-2 bg-obsidian/70 border-b border-white/10">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 mb-1">
+                        <span><i class="fa-regular fa-clock text-zinc-400 mr-1"></i>Asia/Jakarta (WIB)</span>
+                        <span id="jakarta-clock" class="text-zinc-200 font-semibold">--:--:-- WIB</span>
+                    </div>
+                    <div class="bg-zinc-900/90 rounded-lg px-2.5 py-1.5 border border-white/10">
+                        <div class="flex justify-between items-center text-[11px] mb-1">
+                            <span class="text-zinc-300 font-medium">Kuota Harian</span>
+                            <span id="sidebar-quota-text" class="font-mono font-bold text-white">0 / 10</span>
+                        </div>
+                        <div class="w-full h-1 bg-zinc-950 rounded-full overflow-hidden">
+                            <div id="sidebar-quota-bar" class="h-full bg-zinc-200 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimized Quota Indicator -->
+                <div onclick="toggleSidebar()" class="sidebar-minimized-only hidden py-2 px-2 bg-obsidian/70 border-b border-white/10 flex-col items-center gap-1 cursor-pointer">
+                    <i class="fa-solid fa-angles-right text-zinc-300 text-[11px]"></i>
+                    <span id="sidebar-mini-quota" class="text-[10px] font-mono font-bold text-zinc-200">0/10</span>
+                </div>
+            </div>
+
+            <!-- 20 Navigation Menu Items (Master Prompt Section 8.6) -->
+            <nav id="nav-menu" class="flex-1 flex flex-col justify-between overflow-y-auto px-2.5 py-1.5 text-[11px] font-medium space-y-0.5">
+                <!-- Populated dynamically -->
+            </nav>
+
+            <!-- Owner Profile Footer -->
+            <div class="shrink-0 px-3 py-2 border-t border-white/10 bg-obsidian/70 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-7 h-7 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-zinc-200 shrink-0">
+                        <i class="fa-solid fa-user-shield text-[11px]"></i>
+                    </div>
+                    <div class="sidebar-expanded-only truncate">
+                        <p id="display-owner-name" class="text-[11px] font-semibold text-white truncate leading-tight">OWNER-SEIYA-01</p>
+                        <p id="sidebar-conn-indicator" class="text-[9px] text-zinc-400 font-mono leading-tight">● Manual Standby</p>
+                    </div>
+                </div>
+                <button onclick="logoutOwner()" title="Kunci Sesi Owner" class="sidebar-expanded-only p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-power-off text-xs"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE VIEWPORT -->
+        <main class="flex-1 min-w-0 h-screen overflow-hidden flex flex-col bg-obsidian relative">
+            <!-- Top Operational Control Bar (Master Prompt Section 3.1 & 8.7) -->
+            <div class="hidden lg:flex shrink-0 items-center justify-between px-5 py-2.5 border-b border-white/10 bg-carbon/80 backdrop-blur-md z-20 gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="system-standby-badge" class="flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-white/15 text-zinc-200 text-[11px] font-mono shrink-0">
+                        <span id="system-standby-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="system-standby-text">READY / STANDBY — WAITING FOR OWNER COMMAND</span>
+                    </div>
+                    <div class="hidden xl:flex items-center gap-2 text-[11px] font-mono text-zinc-400 truncate">
+                        <span id="badge-api-status" class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10">Gemini: Checking</span>
+                        <span id="badge-gdrive-status" class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10">Drive: Checking</span>
+                        <span id="badge-tg-status" class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10">Telegram: Checking</span>
+                    </div>
+                </div>
+
+                <!-- Manual Control Buttons (No Scheduler Buttons) -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="refreshFromBackend(true)" title="Refresh Status & Data" class="px-2.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 text-xs font-medium cursor-pointer transition">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                    <button onclick="openStartResearchModal()" id="btn-start-research" class="px-3.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Start Research</span>
+                    </button>
+                    <button onclick="stopOrCancelActiveTask('stop')" id="btn-stop-task" class="hidden px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-semibold items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-stop"></i>
+                        <span>Stop Task</span>
+                    </button>
+                    <button onclick="stopOrCancelActiveTask('cancel')" id="btn-cancel-task" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-semibold items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-ban"></i>
+                        <span>Cancel</span>
+                    </button>
+                    <button onclick="navigateTo('ai-manager-chat')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-100 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>SEIYA PRIME</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Content Container -->
+            <div id="page-content" class="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden p-3 sm:p-4 lg:p-5 max-w-[1640px] w-full mx-auto flex flex-col">
+                <!-- Views injected dynamically -->
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL: START MANUAL RESEARCH COMMAND ==================== -->
+    <div id="research-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-panel rounded-2xl max-w-lg w-full p-6 border border-white/15 space-y-4">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div>
+                    <span class="text-[10px] font-mono uppercase text-zinc-400">Manual Command Mode • SEIYA PRIME</span>
+                    <h3 class="text-base font-bold text-white">Mulai Tugas Riset & Analisis Tertulis</h3>
+                </div>
+                <button onclick="closeModal('research-modal')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="manual-research-form" class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-zinc-300 mb-1">Platform Riset Utama</label>
+                    <select id="cmd-platform" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none">
+                        <option value="Semua Platform">Semua Platform (YouTube, TikTok, Instagram, Facebook, X)</option>
+                        <option value="YouTube">YouTube</option>
+                        <option value="TikTok">TikTok</option>
+                        <option value="Instagram">Instagram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="X">X</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-zinc-300 mb-1">Kategori Riset</label>
+                    <select id="cmd-category" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none"></select>
+                </div>
+                <div>
+                    <label class="block text-zinc-300 mb-1">Topik / Kata Kunci atau URL Video Spesifik (Opsional)</label>
+                    <input type="text" id="cmd-keyword" placeholder="Contoh: Podcast AI Indonesia atau tempel URL video..."
+                        class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none">
+                </div>
+                <div class="p-3 rounded-xl bg-zinc-950/90 border border-zinc-800 text-[11px] text-zinc-400">
+                    <strong class="text-zinc-200">Prinsip Operasional:</strong> Sistem hanya menghasilkan materi tertulis (URL asli, analisis, ringkasan, hook, naskah, storyboard teks, laporan) dan tidak pernah mengunduh atau menyimpan file video.
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('research-modal')" class="px-4 py-2 rounded-xl bg-zinc-900 text-zinc-300 border border-zinc-800 cursor-pointer">Batal</button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-bold cursor-pointer">
+                        <i class="fa-solid fa-play mr-1"></i> Eksekusi Perintah
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ROOM / AGENT INSPECTOR ==================== -->
+    <div id="agent-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div class="glass-panel rounded-2xl max-w-2xl w-full p-6 border border-white/15 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between border-b border-zinc-800 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <div id="modal-agent-icon" class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-zinc-100 text-lg"></div>
+                    <div>
+                        <span id="modal-agent-code" class="text-[11px] font-mono text-zinc-400 uppercase tracking-wider"></span>
+                        <h3 id="modal-agent-name" class="text-lg font-bold text-white"></h3>
+                        <p id="modal-agent-role" class="text-xs text-zinc-400"></p>
+                    </div>
+                </div>
+                <button onclick="closeModal('agent-modal')" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-agent-body" class="space-y-4 text-xs sm:text-sm"></div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: FULL 14-SECTION WRITTEN REPORT & SCRIPT VIEWER ==================== -->
+    <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <div class="glass-panel rounded-2xl max-w-4xl w-full border border-white/15 max-h-[92vh] flex flex-col">
+            <div class="p-4 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-3 bg-carbon rounded-t-2xl">
+                <div>
+                    <span class="text-[10px] font-mono text-zinc-400 uppercase">Dokumen Rekomendasi, Naskah & Storyboard Tertulis — SCRIBE & AEGIS</span>
+                    <h3 id="report-modal-title" class="text-sm sm:text-base font-bold text-white">Laporan Rekomendasi Klip</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="downloadReportFormat('txt')" class="px-3 py-1.5 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-bold cursor-pointer">
+                        <i class="fa-solid fa-file-lines mr-1"></i> Export TXT
+                    </button>
+                    <button onclick="downloadReportFormat('md')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold border border-zinc-700 cursor-pointer">
+                        Markdown
+                    </button>
+                    <button onclick="downloadReportFormat('json')" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold border border-zinc-700 cursor-pointer">
+                        JSON
+                    </button>
+                    <button onclick="sendSingleReportTelegram()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-semibold border border-sky-500/40 cursor-pointer">
+                        <i class="fa-brands fa-telegram mr-1"></i> Kirim Telegram
+                    </button>
+                    <button onclick="closeModal('report-modal')" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="printable-report-area" class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC (MANUAL COMMAND MODE — ZERO SCHEDULERS) ==================== -->
+    <script>
+        /**
+         * SEIYA AI CLIPPER STUDIO V2.2 — FRONTEND DASHBOARD & CONTROL CLIENT
+         * Kepatuhan Mutlak Master Prompt v2.2:
+         * - Manual Command Mode: Tidak ada timer/interval/cron riset otomatis. Sistem standby sampai Owner memberi perintah.
+         * - Hanya materi tertulis: Tidak ada unduhan video, penyimpanan video, atau rendering video.
+         * - Database & Penyimpanan Utama: Google Drive API (via Backend /api) dengan fallback state sesi lokal jika belum dikonfigurasi.
+         * - Tidak menggunakan Supabase, Neon, MongoDB, atau database relasional eksternal.
+         */
+
+        const STORAGE_KEY = "SEIYA_STUDIO_V22_STATE";
+        let OWNER_TOKEN = "";
+        let isBackendConnected = false;
+        let backendHealth = {
+            backend: "Checking...",
+            gemini_api: "Checking...",
+            google_drive: "Checking...",
+            telegram: "Checking...",
+            drive_folder_url: "https://drive.google.com"
+        };
+
+        function getJakartaDateString(dateObj = new Date()) {
+            return new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Jakarta',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).format(dateObj);
+        }
+
+        function getJakartaTimeString(dateObj = new Date()) {
+            return new Intl.DateTimeFormat('id-ID', {
+                timeZone: 'Asia/Jakarta',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).format(dateObj);
+        }
+
+        function generateTaskId() {
+            const d = getJakartaDateString().replace(/-/g, '');
+            const seq = String(Math.floor(1000 + Math.random() * 9000));
+            return `SEIYA-${d}-${seq}`;
+        }
+
+        // Definisi AI Manager + 11 AI Agent Resmi (Master Prompt Bagian 2)
+        const DEFAULT_AI_MANAGER = {
+            id: "mgr-seiya-prime",
+            code: "CHIEF-AI-MGR",
+            name: "SEIYA PRIME",
+            role: "Chief AI Manager",
+            room: "Ruang SEIYA PRIME",
+            status: "Idle",
+            current_task: "READY / STANDBY — Menunggu perintah Owner",
+            last_result: "Siap mengoordinasikan 11 AI Agent spesialis."
+        };
+
+        const DEFAULT_AGENTS = [
+            { id: "agt-01", code: "AGENT 01", name: "ATLAS", role: "Clipper Manager", room: "Ruang ATLAS", icon: "fa-sitemap", status: "Idle", description: "Mengatur operasional tim, menerima pembagian tugas dari SEIYA PRIME, memantau progres, dan menggabungkan status pekerjaan.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-02", code: "AGENT 02", name: "SCOUT", role: "Social Media Researcher", room: "Ruang SCOUT", icon: "fa-magnifying-glass", status: "Idle", description: "Meneliti tren video di YouTube, TikTok, Instagram, Facebook, dan X. Mengumpulkan judul, URL asli, kreator, dan metrik publik yang tersedia tanpa mengarang.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-03", code: "AGENT 03", name: "PULSE", role: "Trend Analyst", room: "Ruang PULSE", icon: "fa-chart-line", status: "Idle", description: "Mengukur kekuatan tren, menganalisis momentum, sinyal interaksi publik, dan potensi viral disertai alasan penilaian.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-04", code: "AGENT 04", name: "CORTEX", role: "Video Content Analyst", room: "Ruang CORTEX", icon: "fa-microscope", status: "Idle", description: "Menganalisis isi video, tema, konteks, pembahasan, serta kelebihan dan kekurangan berdasarkan materi publik yang dapat diakses.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-05", code: "AGENT 05", name: "CHRONICLE", role: "Story Summarizer", room: "Ruang CHRONICLE", icon: "fa-book-open", status: "Idle", description: "Membuat ringkasan cerita, menyusun alur pembahasan, latar belakang, inti cerita, pesan utama, dan kesimpulan.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-06", code: "AGENT 06", name: "SPARK", role: "Highlight Detector", room: "Ruang SPARK", icon: "fa-bolt", status: "Idle", description: "Mengidentifikasi bagian menarik, pernyataan penting, hook, dan momen emosional. Timestamp hanya dicantumkan jika terverifikasi, selain itu ditulis 'Perlu pemeriksaan manual'.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-07", code: "AGENT 07", name: "RAZOR", role: "Clip Recommendation Specialist", room: "Ruang RAZOR", icon: "fa-scissors", status: "Idle", description: "Membuat rekomendasi clipping tertulis: fokus klip, ide judul, durasi, hook pembuka, naskah video lengkap, storyboard teks, dan panduan penyuntingan tertulis.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-08", code: "AGENT 08", name: "VERITAS", role: "Source Verification Specialist", room: "Ruang VERITAS", icon: "fa-link", status: "Idle", description: "Memeriksa URL sumber asli, validitas informasi, kreator, duplikasi, metadata, risiko hak cipta, dan keterbatasan akses.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-09", code: "AGENT 09", name: "SCRIBE", role: "Content Report Specialist", room: "Ruang SCRIBE", icon: "fa-file-lines", status: "Idle", description: "Menggabungkan hasil seluruh agen menjadi laporan lengkap 14 bagian (TXT, Markdown, JSON, CSV) serta menyiapkan laporan Telegram.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-10", code: "AGENT 10", name: "AEGIS", role: "Quality Control Specialist", room: "Ruang AEGIS", icon: "fa-shield-check", status: "Idle", description: "Memeriksa kelengkapan hasil, konsistensi informasi, validitas sumber, skor (min 50/100), timestamp, naskah, dan storyboard sebelum diserahkan ke SEIYA PRIME.", current_task: "Standby", last_activity: "-", last_result: "-", error: null },
+            { id: "agt-11", code: "AGENT 11", name: "TELEGRAM", role: "Telegram Reporting & Communication Agent", room: "Ruang TELEGRAM", icon: "fa-paper-plane", status: "Idle", description: "Menerima perintah terverifikasi dari Owner Chat ID dan mengirimkan laporan tertulis, status agen, hasil QC, serta referensi file Google Drive.", current_task: "Standby", last_activity: "-", last_result: "-", error: null }
+        ];
+
+        function getInitialState() {
+            const today = getJakartaDateString();
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (!parsed.daily_quotas[today]) {
+                        parsed.daily_quotas[today] = { date: today, count: 0, max_limit: parsed.system_settings?.max_daily_recommendations || 10 };
+                    }
+                    return parsed;
+                } catch (e) {}
+            }
+            return {
+                owner: { id: "OWNER-SEIYA-01", timezone: "Asia/Jakarta" },
+                ai_manager: JSON.parse(JSON.stringify(DEFAULT_AI_MANAGER)),
+                agents: JSON.parse(JSON.stringify(DEFAULT_AGENTS)),
+                active_task: null,
+                tasks: [],
+                discovered_videos: [],
+                recommendations: [],
+                daily_quotas: {
+                    [today]: { date: today, count: 0, max_limit: 10 }
+                },
+                conversations: [
+                    {
+                        id: "msg-init",
+                        sender: "SEIYA PRIME",
+                        text: "Sistem **SEIYA AI CLIPPER STUDIO v2.2** berada dalam status **READY / STANDBY — WAITING FOR OWNER COMMAND** (Manual Command Mode). Seluruh 11 AI Agent berada pada posisi standby. Silakan berikan perintah riset, analisis, naskah, atau storyboard tertulis kapan pun Anda siap.",
+                        timestamp: new Date().toISOString()
+                    }
+                ],
+                activity_logs: [
+                    {
+                        id: "log-init",
+                        task_id: "SYSTEM-STANDBY",
+                        timestamp: new Date().toISOString(),
+                        agent: "SEIYA PRIME",
+                        type: "System Boot",
+                        activity: "Kantor virtual v2.2 aktif dalam Manual Command Mode (Zero Background Scheduler).",
+                        status: "Ready",
+                        drive_file_id: "-"
+                    }
+                ],
+                telegram_logs: [],
+                drive_files: [
+                    { path: "SEIYA_AI_CLIPPER_STUDIO/00_SYSTEM_CONFIG/system_settings.json", type: "Config JSON", status: "Synced / Ready", updated_at: new Date().toISOString() },
+                    { path: "SEIYA_AI_CLIPPER_STUDIO/01_DATABASE/master_index.json", type: "Master Index JSON", status: "Synced / Ready", updated_at: new Date().toISOString() }
+                ],
+                system_settings: {
+                    max_daily_recommendations: 10,
+                    min_score_threshold: 50,
+                    timezone: "Asia/Jakarta",
+                    weights: {
+                        viral_potential: 25,
+                        trend_strength: 20,
+                        story_appeal: 15,
+                        hook_strength: 15,
+                        clipping_potential: 15,
+                        relevance_feasibility: 10
+                    },
+                    categories: ["Podcast", "Wawancara", "Edukasi", "Teknologi", "Bisnis", "Berita", "Hiburan", "Motivasi", "Cerita Inspiratif", "Olahraga", "Diskusi Publik"]
+                }
+            };
+        }
+
+        let STATE = getInitialState();
+
+        function saveLocalCache() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+            updateTopAndSidebarStatus();
+        }
+
+        // ==================== API CLIENT (CONNECTED TO /api/index.js) ====================
+        async function apiRequest(action, payload = {}) {
+            const res = await fetch("/api", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "x-owner-token": OWNER_TOKEN
+                },
+                body: JSON.stringify({ action, payload })
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.error || `HTTP ${res.status}`);
+            }
+            return data;
+        }
+
+        async function checkBackendHealth() {
+            try {
+                const res = await fetch("/api?action=health");
+                if (res.ok) {
+                    const data = await res.json();
+                    isBackendConnected = true;
+                    backendHealth = {
+                        backend: "Online (Vercel Cloud)",
+                        gemini_api: data.gemini_configured ? "Configured" : "Not Configured",
+                        google_drive: data.google_drive_configured ? "Connected" : "Local Fallback",
+                        telegram: data.telegram_configured ? "Configured" : "Not Configured",
+                        drive_folder_url: data.drive_folder_url || "https://drive.google.com"
+                    };
+                } else {
+                    throw new Error("Offline");
+                }
+            } catch (e) {
+                isBackendConnected = false;
+                backendHealth = {
+                    backend: "Preview / Local Mode",
+                    gemini_api: "Requires Vercel Env",
+                    google_drive: "Local JSON Cache",
+                    telegram: "Requires Vercel Env",
+                    drive_folder_url: "https://drive.google.com"
+                };
+            }
+            updateHealthBadges();
+        }
+
+        function updateHealthBadges() {
+            const authStatus = document.getElementById("auth-backend-status");
+            if (authStatus) authStatus.textContent = `Backend: ${backendHealth.backend}`;
+
+            const bApi = document.getElementById("badge-api-status");
+            const bDrive = document.getElementById("badge-gdrive-status");
+            const bTg = document.getElementById("badge-tg-status");
+            if (bApi) bApi.textContent = `Gemini: ${backendHealth.gemini_api}`;
+            if (bDrive) bDrive.textContent = `Drive: ${backendHealth.google_drive}`;
+            if (bTg) bTg.textContent = `Telegram: ${backendHealth.telegram}`;
+        }
+
+        async function refreshFromBackend(notify = false) {
+            await checkBackendHealth();
+            if (isBackendConnected && OWNER_TOKEN) {
+                try {
+                    const res = await apiRequest("get_state");
+                    if (res && res.state) {
+                        STATE = { ...STATE, ...res.state };
+                        saveLocalCache();
+                        if (notify) showToast("Status dan data terbaru berhasil disinkronkan dari backend.", "success");
+                    }
+                } catch (err) {
+                    if (notify) showToast(`Sinkronisasi backend: ${err.message}`, "warning");
+                }
+            } else if (notify) {
+                showToast("Status diperbarui (Mode Preview Lokal).", "info");
+            }
+            renderCurrentPage();
+        }
+
+        // ==================== MANUAL COMMAND EXECUTION (NO BACKGROUND TIMERS) ====================
+        let activeAbortController = null;
+
+        async function executeManualResearchCommand({ platform, category, keyword }) {
+            if (STATE.active_task && STATE.active_task.status === "Processing") {
+                showToast("Tugas sebelumnya masih berjalan. Tunggu selesai atau tekan Stop Task.", "warning");
+                return;
+            }
+
+            const today = getJakartaDateString();
+            const quota = STATE.daily_quotas[today] || { date: today, count: 0, max_limit: STATE.system_settings.max_daily_recommendations };
+            if (quota.count >= quota.max_limit) {
+                showToast(`Kuota harian (${quota.max_limit}/${quota.max_limit} rekomendasi) sudah tercapai.`, "warning");
+                return;
+            }
+
+            const taskId = generateTaskId();
+            STATE.active_task = {
+                task_id: taskId,
+                task_type: "video_research",
+                instruction: `Riset ${platform} • Kategori ${category}${keyword ? ` • "${keyword}"` : ""}`,
+                status: "Processing",
+                created_at: new Date().toISOString()
+            };
+            STATE.tasks.unshift(STATE.active_task);
+
+            // Set status agen mengikuti alur kerja nyata
+            STATE.ai_manager.status = "Working";
+            STATE.ai_manager.current_task = `[${taskId}] Mengoordinasikan riset kategori ${category}`;
+            updateAgentRuntime("agt-01", "Working", `[${taskId}] Membagi tugas ke SCOUT, VERITAS, PULSE, CORTEX, CHRONICLE, SPARK, RAZOR, SCRIBE, AEGIS`);
+            updateAgentRuntime("agt-02", "Working", `[${taskId}] Mencari kandidat tren di ${platform}`);
+            updateAgentRuntime("agt-08", "Waiting", `[${taskId}] Menunggu URL dari SCOUT untuk verifikasi`);
+
+            addActivityLog(taskId, "SEIYA PRIME", "Manual Command", `Memulai tugas riset manual: ${STATE.active_task.instruction}`, "Processing");
+            saveLocalCache();
+            renderCurrentPage();
+
+            activeAbortController = new AbortController();
+
+            try {
+                const response = await fetch("/api", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-owner-token": OWNER_TOKEN
+                    },
+                    signal: activeAbortController.signal,
+                    body: JSON.stringify({
+                        action: "run_research_pipeline",
+                        payload: {
+                            task_id: taskId,
+                            platform,
+                            category,
+                            keyword,
+                            min_score: STATE.system_settings.min_score_threshold,
+                            max_quota: STATE.system_settings.max_daily_recommendations,
+                            weights: STATE.system_settings.weights,
+                            existing_urls: STATE.discovered_videos.map(v => v.source_url)
+                        }
+                    })
+                });
+
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || `Backend error ${response.status}`);
+                }
+
+                if (result.state) {
+                    STATE = { ...STATE, ...result.state };
+                }
+
+                STATE.active_task.status = "Completed";
+                STATE.active_task.completed_at = new Date().toISOString();
+                resetAllAgentsToIdle("Completed", `Tugas ${taskId} selesai & tersimpan.`);
+                saveLocalCache();
+                renderCurrentPage();
+                showToast(`Tugas ${taskId} selesai! Rekomendasi tertulis siap ditinjau.`, "success");
+            } catch (err) {
+                if (err.name === "AbortError") {
+                    STATE.active_task.status = "Cancelled";
+                    resetAllAgentsToIdle("Idle", `Tugas ${taskId} dibatalkan Owner.`);
+                    addActivityLog(taskId, "OWNER", "Task Control", `Tugas ${taskId} dihentikan/dibatalkan oleh Owner.`, "Cancelled");
+                    showToast(`Tugas ${taskId} dibatalkan.`, "warning");
+                } else {
+                    STATE.active_task.status = "Failed";
+                    resetAllAgentsToIdle("Failed", `Error: ${err.message}`);
+                    addActivityLog(taskId, "SEIYA PRIME", "Error Handling", `Gagal menjalankan ${taskId}: ${err.message}`, "Failed");
+                    showToast(`Gagal mengeksekusi perintah: ${err.message}`, "error");
+                }
+                saveLocalCache();
+                renderCurrentPage();
+            } finally {
+                activeAbortController = null;
+            }
+        }
+
+        function stopOrCancelActiveTask(mode) {
+            if (activeAbortController) {
+                activeAbortController.abort();
+            } else if (STATE.active_task && STATE.active_task.status === "Processing") {
+                STATE.active_task.status = mode === "stop" ? "Completed" : "Cancelled";
+                resetAllAgentsToIdle("Idle", "Dihentikan oleh Owner.");
+                saveLocalCache();
+                renderCurrentPage();
+                showToast("Tugas aktif telah dihentikan.", "info");
+            }
+        }
+
+        function updateAgentRuntime(agentId, status, taskText, resultText = null, errText = null) {
+            const agt = STATE.agents.find(a => a.id === agentId);
+            if (!agt) return;
+            agt.status = status;
+            agt.current_task = taskText;
+            agt.last_activity = getJakartaTimeString() + " WIB";
+            if (resultText !== null) agt.last_result = resultText;
+            agt.error = errText;
+        }
+
+        function resetAllAgentsToIdle(finalBadge = "Idle", summaryMsg = "Standby") {
+            STATE.ai_manager.status = "Idle";
+            STATE.ai_manager.current_task = "READY / STANDBY — Menunggu perintah Owner";
+            STATE.ai_manager.last_result = summaryMsg;
+            STATE.agents.forEach(a => {
+                a.status = "Idle";
+                a.current_task = "Standby";
+            });
+        }
+
+        function addActivityLog(taskId, agent, type, activity, status, driveFileId = "-") {
+            STATE.activity_logs.unshift({
+                id: "log-" + Date.now() + "-" + Math.floor(Math.random() * 999),
+                task_id: taskId,
+                timestamp: new Date().toISOString(),
+                agent,
+                type,
+                activity,
+                status,
+                drive_file_id: driveFileId
+            });
+            if (STATE.activity_logs.length > 300) STATE.activity_logs.pop();
+        }
+
+        // ==================== AI MANAGER CHAT (MANUAL COMMAND CHANNEL) ====================
+        async function sendChatCommand(messageText) {
+            const clean = (messageText || "").trim();
+            if (!clean) return;
+
+            STATE.conversations.push({
+                id: "msg-" + Date.now(),
+                sender: "OWNER",
+                text: clean,
+                timestamp: new Date().toISOString()
+            });
+            STATE.ai_manager.status = "Working";
+            STATE.ai_manager.current_task = "Memproses pesan Owner via Gemini API...";
+            saveLocalCache();
+            renderCurrentPage();
+
+            try {
+                const res = await apiRequest("chat_manager", {
+                    message: clean,
+                    history: STATE.conversations.slice(-8),
+                    context_summary: {
+                        date_wib: getJakartaDateString(),
+                        quota: STATE.daily_quotas[getJakartaDateString()] || { count: 0, max_limit: 10 },
+                        total_videos: STATE.discovered_videos.length,
+                        total_recommendations: STATE.recommendations.length,
+                        pending: STATE.recommendations.filter(r => r.status === "Waiting Approval").length,
+                        approved: STATE.recommendations.filter(r => r.status === "Approved").length,
+                        deferred: STATE.recommendations.filter(r => r.status === "Deferred").length
+                    }
+                });
+
+                STATE.conversations.push({
+                    id: "msg-" + (Date.now() + 1),
+                    sender: "SEIYA PRIME",
+                    text: res.reply || "Perintah diterima.",
+                    timestamp: new Date().toISOString()
+                });
+
+                if (res.trigger_research) {
+                    setTimeout(() => {
+                        executeManualResearchCommand({
+                            platform: res.trigger_research.platform || "Semua Platform",
+                            category: res.trigger_research.category || "Podcast",
+                            keyword: res.trigger_research.keyword || ""
+                        });
+                    }, 300);
+                }
+            } catch (err) {
+                STATE.conversations.push({
+                    id: "msg-" + (Date.now() + 1),
+                    sender: "SEIYA PRIME",
+                    text: `Kendala koneksi ke Backend / Gemini API: ${err.message}. Pastikan aplikasi telah di-deploy ke Vercel dengan GEMINI_API_KEY yang valid.`,
+                    timestamp: new Date().toISOString()
+                });
+            } finally {
+                STATE.ai_manager.status = "Idle";
+                STATE.ai_manager.current_task = "READY / STANDBY — Menunggu perintah Owner";
+                saveLocalCache();
+                renderCurrentPage();
+            }
+        }
+
+        // ==================== APPROVAL, RE-EVALUATION & TELEGRAM ACTIONS ====================
+        async function decideRecommendation(recId, newStatus) {
+            const rec = STATE.recommendations.find(r => r.id === recId);
+            if (!rec) return;
+            rec.status = newStatus;
+            rec.decided_at = new Date().toISOString();
+            addActivityLog(rec.task_id || "OWNER-DECISION", "OWNER", "Approval", `Mengubah status "${rec.video_information.title}" menjadi ${newStatus}.`, "Completed");
+            saveLocalCache();
+            renderCurrentPage();
+            showToast(`Status rekomendasi diperbarui menjadi: ${newStatus}`, "success");
+
+            if (isBackendConnected) {
+                apiRequest("update_recommendation_status", { id: recId, status: newStatus }).catch(() => {});
+            }
+        }
+
+        async function runManualReevaluation(recId) {
+            const rec = STATE.recommendations.find(r => r.id === recId);
+            if (!rec) return;
+            const taskId = generateTaskId();
+            updateAgentRuntime("agt-03", "Working", `[${taskId}] Evaluasi ulang tren: ${rec.video_information.title}`);
+            addActivityLog(taskId, "PULSE & SEIYA PRIME", "Re-evaluation", `Memulai evaluasi ulang manual untuk "${rec.video_information.title}".`, "Processing");
+            saveLocalCache();
+            renderCurrentPage();
+
+            try {
+                const res = await apiRequest("reevaluate_recommendation", {
+                    task_id: taskId,
+                    recommendation: rec,
+                    min_score: STATE.system_settings.min_score_threshold
+                });
+                if (res.updated) {
+                    Object.assign(rec, res.updated);
+                }
+                resetAllAgentsToIdle("Completed", `Evaluasi ulang ${taskId} selesai.`);
+                addActivityLog(taskId, "SEIYA PRIME", "Re-evaluation", `Evaluasi ulang selesai. Skor baru: ${rec.scores.total_score}/100 (${rec.status}).`, "Completed");
+                showToast(`Evaluasi ulang selesai. Skor baru: ${rec.scores.total_score}/100.`, "success");
+            } catch (err) {
+                resetAllAgentsToIdle("Failed", err.message);
+                showToast(`Gagal evaluasi ulang: ${err.message}`, "error");
+            }
+            saveLocalCache();
+            renderCurrentPage();
+        }
+
+        async function sendReportToTelegram(recId) {
+            const rec = STATE.recommendations.find(r => r.id === recId);
+            if (!rec) return;
+            updateAgentRuntime("agt-11", "Working", `Mengirim laporan "${rec.video_information.title}" ke Telegram...`);
+            renderCurrentPage();
+
+            try {
+                const res = await apiRequest("send_telegram_report", { recommendation: rec });
+                STATE.telegram_logs.unshift({
+                    id: "tg-" + Date.now(),
+                    timestamp: new Date().toISOString(),
+                    title: rec.video_information.title,
+                    status: "Sent",
+                    detail: res.message || "Terkirim ke Telegram Owner Chat ID"
+                });
+                updateAgentRuntime("agt-11", "Idle", "Standby", "Laporan terkirim ke Telegram.");
+                addActivityLog(rec.task_id || "TG-REPORT", "TELEGRAM", "Telegram Delivery", `Laporan "${rec.video_information.title}" berhasil dikirim ke Telegram.`, "Completed");
+                showToast("Laporan berhasil dikirim ke Telegram Owner!", "success");
+            } catch (err) {
+                STATE.telegram_logs.unshift({
+                    id: "tg-" + Date.now(),
+                    timestamp: new Date().toISOString(),
+                    title: rec.video_information.title,
+                    status: "Failed",
+                    detail: err.message
+                });
+                updateAgentRuntime("agt-11", "Idle", "Standby", "Gagal kirim Telegram.", err.message);
+                showToast(`Pengiriman Telegram gagal: ${err.message}`, "error");
+            }
+            saveLocalCache();
+            renderCurrentPage();
+        }
+
+        // ==================== 20-MENU NAVIGATION (MASTER PROMPT SECTION 8.6) ====================
+        const MENU_ITEMS = [
+            { id: "dashboard", label: "Dashboard", icon: "fa-gauge-high" },
+            { id: "virtual-office", label: "Virtual Office", icon: "fa-building" },
+            { id: "ai-manager-chat", label: "AI Manager Chat", icon: "fa-comments" },
+            { id: "agent-management", label: "Agent Management", icon: "fa-users-gear" },
+            { id: "research-center", label: "Research Center", icon: "fa-magnifying-glass-chart" },
+            { id: "discovered-videos", label: "Discovered Videos", icon: "fa-compass" },
+            { id: "video-analysis", label: "Video Analysis", icon: "fa-microscope" },
+            { id: "story-summaries", label: "Story Summaries", icon: "fa-book-open" },
+            { id: "clipping-recommendations", label: "Clipping Recommendations", icon: "fa-scissors" },
+            { id: "script-center", label: "Script Center", icon: "fa-scroll" },
+            { id: "storyboard-center", label: "Storyboard Center", icon: "fa-table-columns" },
+            { id: "pending-approval", label: "Pending Approval", icon: "fa-hourglass-half", badgeKey: "pending" },
+            { id: "approved", label: "Approved", icon: "fa-circle-check", badgeKey: "approved" },
+            { id: "rejected-archived", label: "Rejected & Archived", icon: "fa-box-archive" },
+            { id: "re-evaluation", label: "Re-evaluation", icon: "fa-rotate", badgeKey: "deferred" },
+            { id: "activity-logs", label: "Activity Logs", icon: "fa-terminal" },
+            { id: "telegram-center", label: "Telegram Center", icon: "fa-paper-plane" },
+            { id: "google-drive-center", label: "Google Drive Center", icon: "fa-hard-drive" },
+            { id: "report-download-center", label: "Report Download Center", icon: "fa-file-arrow-down" },
+            { id: "system-settings", label: "System Settings", icon: "fa-sliders" }
+        ];
+
+        let currentPage = "dashboard";
+        let isSidebarCollapsed = false;
+
+        function renderSidebarMenu() {
+            const nav = document.getElementById("nav-menu");
+            if (!nav) return;
+
+            const badges = {
+                pending: STATE.recommendations.filter(r => r.status === "Waiting Approval").length,
+                approved: STATE.recommendations.filter(r => r.status === "Approved").length,
+                deferred: STATE.recommendations.filter(r => r.status === "Deferred").length
+            };
+
+            nav.innerHTML = MENU_ITEMS.map(item => {
+                const active = currentPage === item.id;
+                const count = item.badgeKey ? badges[item.badgeKey] : 0;
+
+                if (isSidebarCollapsed && window.innerWidth >= 1024) {
+                    return `
+                        <button onclick="navigateTo('${item.id}')" title="${item.label}"
+                            class="w-full py-1.5 rounded-lg flex items-center justify-center relative transition cursor-pointer ${
+                                active ? 'bg-white/15 text-white border border-white/25' : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
+                            }">
+                            <i class="fa-solid ${item.icon} text-xs"></i>
+                            ${count > 0 ? `<span class="absolute top-1 right-2 w-1.5 h-1.5 rounded-full bg-zinc-200"></span>` : ''}
+                        </button>
+                    `;
+                }
+
+                return `
+                    <button onclick="navigateTo('${item.id}')"
+                        class="w-full px-2.5 py-1 rounded-lg flex items-center justify-between gap-2 transition cursor-pointer ${
+                            active
+                            ? 'bg-white/12 text-white border border-white/25 font-semibold'
+                            : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/75 border border-transparent'
+                        }">
+                        <span class="flex items-center gap-2.5 truncate">
+                            <i class="fa-solid ${item.icon} w-3.5 text-center ${active ? 'text-white' : 'text-zinc-400'}"></i>
+                            <span class="truncate">${item.label}</span>
+                        </span>
+                        ${count > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[9px] font-mono font-bold bg-zinc-200 text-zinc-950">${count}</span>` : ''}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function navigateTo(pageId) {
+            if (currentPage === "virtual-office" && pageId !== "virtual-office") {
+                dispose3DOffice();
+            }
+            currentPage = pageId;
+            if (window.innerWidth < 1024) {
+                const sb = document.getElementById("sidebar");
+                if (sb) sb.classList.add("-translate-x-full");
+            }
+            renderCurrentPage();
+        }
+
+        function renderCurrentPage() {
+            renderSidebarMenu();
+            updateTopAndSidebarStatus();
+            const container = document.getElementById("page-content");
+            if (!container) return;
+
+            switch (currentPage) {
+                case "dashboard":
+                    container.innerHTML = renderDashboardView();
+                    break;
+                case "virtual-office":
+                    container.innerHTML = renderVirtualOfficeView();
+                    setTimeout(() => init3DCorporateOffice(), 30);
+                    break;
+                case "ai-manager-chat":
+                    container.innerHTML = renderAIManagerChatView();
+                    setTimeout(() => {
+                        const el = document.getElementById("chat-scroll-box");
+                        if (el) el.scrollTop = el.scrollHeight;
+                    }, 20);
+                    break;
+                case "agent-management":
+                    container.innerHTML = renderAgentManagementView();
+                    break;
+                case "research-center":
+                    container.innerHTML = renderResearchCenterView();
+                    break;
+                case "discovered-videos":
+                    container.innerHTML = renderDiscoveredVideosView();
+                    break;
+                case "video-analysis":
+                    container.innerHTML = renderStructuredModuleView("Video Analysis", "CORTEX — Analisis Tema, Konteks & Kelayakan Konten", "analysis");
+                    break;
+                case "story-summaries":
+                    container.innerHTML = renderStructuredModuleView("Story Summaries", "CHRONICLE — Ringkasan Cerita, Alur & Pesan Utama", "story");
+                    break;
+                case "clipping-recommendations":
+                    container.innerHTML = renderStructuredModuleView("Clipping Recommendations", "RAZOR & SPARK — Highlight, Hook & Konsep Klip Tertulis", "clipping");
+                    break;
+                case "script-center":
+                    container.innerHTML = renderStructuredModuleView("Script Center", "RAZOR — Naskah Video Tertulis Siap Produksi Owner", "script");
+                    break;
+                case "storyboard-center":
+                    container.innerHTML = renderStructuredModuleView("Storyboard Center", "RAZOR — Storyboard Teks Adegan demi Adegan (Bukan Video)", "storyboard");
+                    break;
+                case "pending-approval":
+                    container.innerHTML = renderApprovalQueueView("Waiting Approval", "Pending Approval");
+                    break;
+                case "approved":
+                    container.innerHTML = renderApprovalQueueView("Approved", "Approved Recommendations");
+                    break;
+                case "rejected-archived":
+                    container.innerHTML = renderApprovalQueueView("Rejected_Archived", "Rejected & Archived");
+                    break;
+                case "re-evaluation":
+                    container.innerHTML = renderApprovalQueueView("Deferred", "Re-evaluation Queue (Manual Trigger)");
+                    break;
+                case "activity-logs":
+                    container.innerHTML = renderActivityLogsView();
+                    break;
+                case "telegram-center":
+                    container.innerHTML = renderTelegramCenterView();
+                    break;
+                case "google-drive-center":
+                    container.innerHTML = renderGoogleDriveCenterView();
+                    break;
+                case "report-download-center":
+                    container.innerHTML = renderReportDownloadCenterView();
+                    break;
+                case "system-settings":
+                    container.innerHTML = renderSystemSettingsView();
+                    break;
+                default:
+                    container.innerHTML = renderDashboardView();
+            }
+        }
+
+        // ==================== VIEW 1: EXECUTIVE DASHBOARD (BASE DESIGN PRESERVED) ====================
+        function renderDashboardView() {
+            const today = getJakartaDateString();
+            const quota = STATE.daily_quotas[today] || { count: 0, max_limit: 10 };
+            const pendingCount = STATE.recommendations.filter(r => r.status === "Waiting Approval").length;
+            const approvedCount = STATE.recommendations.filter(r => r.status === "Approved").length;
+            const rejectedCount = STATE.recommendations.filter(r => r.status === "Rejected" || r.status === "Archived").length;
+            const deferredCount = STATE.recommendations.filter(r => r.status === "Deferred").length;
+            const avgScore = STATE.recommendations.length > 0
+                ? Math.round(STATE.recommendations.reduce((acc, r) => acc + (r.scores?.total_score || 0), 0) / STATE.recommendations.length)
+                : 0;
+            const latestRec = STATE.recommendations[0];
+
+            return `
+                <div class="h-full flex flex-col justify-between gap-3 overflow-hidden">
+                    <!-- Header -->
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Modern Corporate AI Command Center • v2.2</span>
+                            <h1 class="text-xl font-extrabold text-white">Executive Dashboard — SEIYA AI CLIPPER STUDIO</h1>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                            <span class="px-3 py-1 rounded-xl bg-zinc-900 border border-white/10 text-zinc-200">
+                                SEIYA PRIME: <strong class="text-white">${STATE.ai_manager.status}</strong>
+                            </span>
+                            <span class="px-3 py-1 rounded-xl bg-zinc-900 border border-white/10 text-zinc-200">
+                                Rata-rata Skor: <strong class="text-white">${avgScore}/100</strong>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- KPI Metric Cards (Master Prompt Section 8.4) -->
+                    <div class="shrink-0 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+                        <div class="glass-panel rounded-xl p-2.5">
+                            <div class="text-[10px] font-mono text-zinc-400">Mode Sistem</div>
+                            <div class="text-xs font-extrabold text-emerald-400 mt-1">MANUAL STANDBY</div>
+                        </div>
+                        <div class="glass-panel rounded-xl p-2.5">
+                            <div class="text-[10px] font-mono text-zinc-400">Total Kandidat</div>
+                            <div class="text-sm font-extrabold text-white mt-0.5">${STATE.discovered_videos.length}</div>
+                        </div>
+                        <div class="glass-panel rounded-xl p-2.5">
+                            <div class="text-[10px] font-mono text-zinc-400">Rekomendasi</div>
+                            <div class="text-sm font-extrabold text-white mt-0.5">${STATE.recommendations.length}</div>
+                        </div>
+                        <div class="glass-panel rounded-xl p-2.5">
+                            <div class="text-[10px] font-mono text-zinc-400">Kuota Harian</div>
+                            <div class="text-sm font-extrabold text-white mt-0.5">${quota.count} / ${quota.max_limit}</div>
+                        </div>
+                        <div class="glass-panel rounded-xl p-2.5">
+                            <div class="text-[10px] font-mono text-zinc-400">Pending</div>
+                            <div class="text-sm font-extrabold text-amber-300 mt-0.5">${pendingCount}</div>
+                        </div>
+                        <div class="glass-panel rounded-xl p-2.5">
+                            <div class="text-[10px] font-mono text-zinc-400">Approved</div>
+                            <div class="text-sm font-extrabold text-emerald-400 mt-0.5">${approvedCount}</div>
+                        </div>
+                        <div class="glass-panel rounded-xl p-2.5">
+                            <div class="text-[10px] font-mono text-zinc-400">Rejected</div>
+                            <div class="text-sm font-extrabold text-rose-400 mt-0.5">${rejectedCount}</div>
+                        </div>
+                        <div class="glass-panel rounded-xl p-2.5">
+                            <div class="text-[10px] font-mono text-zinc-400">Deferred</div>
+                            <div class="text-sm font-extrabold text-sky-300 mt-0.5">${deferredCount}</div>
+                        </div>
+                    </div>
+
+                    <!-- Middle Grid: Left Infrastructure & Latest Recommendation + Right Activity Logs -->
+                    <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 overflow-hidden">
+                        
+                        <!-- Left Column -->
+                        <div class="lg:col-span-5 glass-panel rounded-2xl p-4 flex flex-col justify-between overflow-hidden">
+                            <div class="min-h-0 overflow-y-auto space-y-3 pr-1">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-300">Status Infrastruktur & Integrasi</h3>
+                                    <span class="text-[10px] font-mono text-zinc-400">${today} WIB</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-obsidian/80 border border-zinc-800 text-xs text-zinc-300 space-y-1.5">
+                                    <div class="flex justify-between"><span>Backend Cloud:</span> <strong class="text-white">${backendHealth.backend}</strong></div>
+                                    <div class="flex justify-between"><span>AI Engine (Gemini API):</span> <strong class="text-white">${backendHealth.gemini_api}</strong></div>
+                                    <div class="flex justify-between"><span>Database (Google Drive):</span> <strong class="text-white">${backendHealth.google_drive}</strong></div>
+                                    <div class="flex justify-between"><span>Komunikasi (Telegram):</span> <strong class="text-white">${backendHealth.telegram}</strong></div>
+                                </div>
+
+                                <div>
+                                    <h4 class="text-[11px] font-mono uppercase text-zinc-400 mb-1.5">Rekomendasi Tertulis Terbaru</h4>
+                                    ${latestRec ? `
+                                        <div class="p-3 rounded-xl bg-zinc-900/90 border border-white/15 space-y-1.5">
+                                            <div class="flex items-center justify-between text-[10px] font-mono">
+                                                <span class="text-zinc-200 font-bold">${latestRec.video_information.platform} • ${latestRec.video_information.category}</span>
+                                                <span class="text-white font-bold">Skor ${latestRec.scores.total_score}/100</span>
+                                            </div>
+                                            <p class="text-xs font-bold text-white truncate">${latestRec.video_information.title}</p>
+                                            <p class="text-[11px] text-zinc-400 line-clamp-2">${latestRec.story_summary.overview}</p>
+                                            <div class="pt-1 flex gap-2">
+                                                <button onclick="openReportModal('${latestRec.id}')" class="px-2.5 py-1 rounded-lg bg-zinc-100 text-zinc-950 text-[11px] font-bold cursor-pointer">
+                                                    Buka Laporan & Naskah
+                                                </button>
+                                                <button onclick="sendReportToTelegram('${latestRec.id}')" class="px-2.5 py-1 rounded-lg bg-zinc-800 text-zinc-200 text-[11px] font-semibold border border-zinc-700 cursor-pointer">
+                                                    Kirim Telegram
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ` : `
+                                        <div class="p-3.5 rounded-xl bg-obsidian/70 border border-dashed border-zinc-800 text-xs text-zinc-400 space-y-2">
+                                            <p>Belum ada rekomendasi tertulis hari ini. Sistem berada dalam <strong>Manual Command Mode</strong> dan menunggu instruksi Anda.</p>
+                                            <button onclick="openStartResearchModal()" class="px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-bold text-[11px] cursor-pointer">
+                                                <i class="fa-solid fa-play mr-1"></i> Mulai Riset Sekarang
+                                            </button>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+
+                            <div class="shrink-0 pt-2.5 border-t border-zinc-800 flex items-center justify-between gap-2">
+                                <button onclick="navigateTo('virtual-office')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold border border-white/15 cursor-pointer">
+                                    <i class="fa-solid fa-building mr-1"></i> Virtual Office 3D
+                                </button>
+                                <button onclick="navigateTo('report-download-center')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/15 cursor-pointer">
+                                    Report Download Center
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Real-Time Activity Logs -->
+                        <div class="lg:col-span-7 glass-panel rounded-2xl p-4 flex flex-col min-h-0 overflow-hidden">
+                            <div class="shrink-0 flex items-center justify-between mb-2">
+                                <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-300">Log Aktivitas Operasional & Audit Trail</h3>
+                                <button onclick="navigateTo('activity-logs')" class="text-[11px] text-zinc-300 hover:text-white underline cursor-pointer">Semua Log (${STATE.activity_logs.length})</button>
+                            </div>
+                            <div class="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-1">
+                                ${STATE.activity_logs.slice(0, 10).map(log => `
+                                    <div class="px-3 py-2 rounded-xl bg-obsidian/80 border border-zinc-800/90 flex items-center justify-between gap-3 text-xs">
+                                        <div class="min-w-0 flex items-center gap-2.5">
+                                            <span class="shrink-0 font-mono text-[10px] text-zinc-500">${getJakartaTimeString(new Date(log.timestamp))}</span>
+                                            <span class="shrink-0 font-bold text-white">${log.agent}:</span>
+                                            <span class="text-zinc-300 truncate">${log.activity}</span>
+                                        </div>
+                                        <span class="shrink-0 px-2 py-0.5 rounded-full text-[9.5px] font-mono ${getStatusBadgeClass(log.status)}">${log.status}</span>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 2: REALISTIC 3D ISOMETRIC CORPORATE OFFICE CUTAWAY ====================
+        let office3D = {
+            scene: null,
+            camera: null,
+            renderer: null,
+            animId: null,
+            clickableMeshes: [],
+            agentNodes: [],
+            isDragging: false,
+            prevMouse: { x: 0, y: 0 },
+            spherical: { radius: 34, theta: 0.35, phi: 0.72 },
+            target: typeof THREE !== "undefined" ? new THREE.Vector3(0, 0.4, 0) : { x: 0, y: 0.4, z: 0 }
+        };
+
+        function dispose3DOffice() {
+            if (office3D.animId) cancelAnimationFrame(office3D.animId);
+            office3D.animId = null;
+            if (office3D.renderer) office3D.renderer.dispose();
+            office3D.renderer = null;
+            office3D.clickableMeshes = [];
+            office3D.agentNodes = [];
+        }
+
+        function setOfficeCameraPreset(preset) {
+            if (preset === "top") {
+                office3D.spherical = { radius: 36, theta: 0, phi: 0.08 };
+            } else if (preset === "front") {
+                office3D.spherical = { radius: 33, theta: 0, phi: 0.75 };
+            } else {
+                office3D.spherical = { radius: 34, theta: 0.35, phi: 0.72 };
+            }
+            updateOfficeCamera();
+        }
+
+        function updateOfficeCamera() {
+            if (!office3D.camera) return;
+            const { radius, theta, phi } = office3D.spherical;
+            const clampedPhi = Math.max(0.08, Math.min(Math.PI / 2.15, phi));
+            office3D.spherical.phi = clampedPhi;
+            office3D.camera.position.x = office3D.target.x + radius * Math.sin(clampedPhi) * Math.sin(theta);
+            office3D.camera.position.y = office3D.target.y + radius * Math.cos(clampedPhi);
+            office3D.camera.position.z = office3D.target.z + radius * Math.sin(clampedPhi) * Math.cos(theta);
+            office3D.camera.lookAt(office3D.target);
+        }
+
+        function createCorporateRoomSign(title, subtitle, statusColorHex = "#a1a1aa") {
+            const canvas = document.createElement("canvas");
+            canvas.width = 480;
+            canvas.height = 112;
+            const ctx = canvas.getContext("2d");
+
+            ctx.fillStyle = "rgba(24, 27, 34, 0.90)";
+            ctx.beginPath();
+            ctx.roundRect(10, 10, 460, 92, 16);
+            ctx.fill();
+
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = statusColorHex;
+            ctx.stroke();
+
+            ctx.font = "bold 24px Inter, sans-serif";
+            ctx.fillStyle = "#f8fafc";
+            ctx.textAlign = "center";
+            ctx.fillText(title, 240, 50);
+
+            ctx.font = "600 17px JetBrains Mono, monospace";
+            ctx.fillStyle = statusColorHex;
+            ctx.fillText(subtitle, 240, 80);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function init3DCorporateOffice() {
+            const container = document.getElementById("corporate-3d-canvas");
+            if (!container || typeof THREE === "undefined") return;
+            dispose3DOffice();
+
+            const width = container.clientWidth || 1000;
+            const height = container.clientHeight || 580;
+
+            const scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x0c0e13);
+            office3D.scene = scene;
+
+            const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 220);
+            office3D.camera = camera;
+            setOfficeCameraPreset("isometric");
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            container.innerHTML = "";
+            container.appendChild(renderer.domElement);
+            office3D.renderer = renderer;
+
+            // Natural Interior Architectural Lighting (Non-Cyberpunk)
+            const hemi = new THREE.HemisphereLight(0xffffff, 0x64748b, 1.35);
+            scene.add(hemi);
+
+            const sunDir = new THREE.DirectionalLight(0xfffbeb, 0.95);
+            sunDir.position.set(16, 28, 18);
+            scene.add(sunDir);
+
+            const fillDir = new THREE.DirectionalLight(0xe2e8f0, 0.45);
+            fillDir.position.set(-16, 18, -14);
+            scene.add(fillDir);
+
+            // Materials: Modern Corporate Wood, Warm Concrete, Architectural Glass, Brushed Aluminum
+            const matFloorLight = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.55, metalness: 0.05 });
+            const matFloorWood = new THREE.MeshStandardMaterial({ color: 0x9a7b5c, roughness: 0.48, metalness: 0.04 });
+            const matFloorCorridor = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.65, metalness: 0.08 });
+            const matWallPlaster = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.72, metalness: 0.02 });
+            const matWallAccent = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.55, metalness: 0.15 });
+            const matGlassPartition = new THREE.MeshPhysicalMaterial({
+                color: 0xe2e8f0, transparent: true, opacity: 0.28, roughness: 0.08, metalness: 0.1
+            });
+            const matMullion = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 });
+            const matDeskOak = new THREE.MeshStandardMaterial({ color: 0xb08968, roughness: 0.45 });
+            const matDeskWalnut = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.42 });
+            const matChairFabric = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 });
+            const matMonitorBody = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.5 });
+
+            const building = new THREE.Group();
+            scene.add(building);
+
+            // Base Architectural Plinth & Floor
+            const plinth = new THREE.Mesh(new THREE.BoxGeometry(30.6, 0.35, 20.6), matMullion);
+            plinth.position.set(0, -0.2, 0);
+            building.add(plinth);
+
+            const baseFloor = new THREE.Mesh(new THREE.BoxGeometry(30.0, 0.08, 20.0), matFloorCorridor);
+            baseFloor.position.set(0, -0.01, 0);
+            building.add(baseFloor);
+
+            function addCutawayWall(x, z, len, rotY = 0, height = 1.75, isGlass = false) {
+                const grp = new THREE.Group();
+                grp.position.set(x, 0, z);
+                grp.rotation.y = rotY;
+                if (isGlass) {
+                    const pane = new THREE.Mesh(new THREE.BoxGeometry(len, height - 0.1, 0.06), matGlassPartition);
+                    pane.position.y = height / 2;
+                    grp.add(pane);
+                    const topBar = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, 0.1), matMullion);
+                    topBar.position.y = height;
+                    grp.add(topBar);
+                    const botBar = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, 0.1), matMullion);
+                    botBar.position.y = 0.03;
+                    grp.add(botBar);
+                } else {
+                    const wall = new THREE.Mesh(new THREE.BoxGeometry(len, height, 0.18), matWallPlaster);
+                    wall.position.y = height / 2;
+                    grp.add(wall);
+                    const cap = new THREE.Mesh(new THREE.BoxGeometry(len + 0.02, 0.05, 0.2), matWallAccent);
+                    cap.position.y = height + 0.025;
+                    grp.add(cap);
+                }
+                building.add(grp);
+            }
+
+            // Perimeter Cutaway Walls
+            addCutawayWall(0, -10.0, 30.0, 0, 1.9, false);
+            addCutawayWall(-15.0, 0, 20.0, Math.PI / 2, 1.9, false);
+            addCutawayWall(15.0, 0, 20.0, Math.PI / 2, 1.9, false);
+            addCutawayWall(0, 10.0, 30.0, 0, 1.15, true); // Front cutaway glass wall for full interior visibility
+
+            function getStatusColor(status) {
+                if (status === "Working") return 0x3b82f6;
+                if (status === "Waiting") return 0xf59e0b;
+                if (status === "Completed") return 0x10b981;
+                if (status === "Failed") return 0xef4444;
+                return 0x94a3b8;
+            }
+
+            function getStatusHexStr(status) {
+                if (status === "Working") return "#60a5fa";
+                if (status === "Waiting") return "#fbbf24";
+                if (status === "Completed") return "#34d399";
+                if (status === "Failed") return "#f87171";
+                return "#cbd5e1";
+            }
+
+            function buildOfficeSuite({ x, z, w, d, title, subtitle, status, isExecutive = false, clickMeta }) {
+                const suite = new THREE.Group();
+                suite.position.set(x, 0, z);
+
+                // Room Floor Carpet/Wood
+                const floorMat = isExecutive ? matFloorWood : matFloorLight;
+                const roomFloor = new THREE.Mesh(new THREE.BoxGeometry(w - 0.15, 0.03, d - 0.15), floorMat);
+                roomFloor.position.y = 0.035;
+                suite.add(roomFloor);
+
+                // Glass Partitions around room with doorway gap
+                const partH = 1.45;
+                const backWall = new THREE.Mesh(new THREE.BoxGeometry(w, partH, 0.06), matGlassPartition);
+                backWall.position.set(0, partH / 2, -d / 2);
+                suite.add(backWall);
+
+                const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.06, partH, d), matGlassPartition);
+                leftWall.position.set(-w / 2, partH / 2, 0);
+                suite.add(leftWall);
+
+                const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.06, partH, d), matGlassPartition);
+                rightWall.position.set(w / 2, partH / 2, 0);
+                suite.add(rightWall);
+
+                // Desk
+                const deskW = isExecutive ? 2.1 : 1.65;
+                const deskD = isExecutive ? 0.95 : 0.78;
+                const deskTop = new THREE.Mesh(new THREE.BoxGeometry(deskW, 0.06, deskD), isExecutive ? matDeskWalnut : matDeskOak);
+                deskTop.position.set(0, 0.74, 0.25);
+                suite.add(deskTop);
+
+                [-deskW / 2 + 0.12, deskW / 2 - 0.12].forEach(lx => {
+                    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.72, deskD - 0.1), matMullion);
+                    leg.position.set(lx, 0.36, 0.25);
+                    suite.add(leg);
+                });
+
+                // Dual / Wide Corporate Monitor
+                const mon = new THREE.Mesh(new THREE.BoxGeometry(isExecutive ? 1.05 : 0.78, 0.42, 0.04), matMonitorBody);
+                mon.position.set(0, 1.03, 0.45);
+                suite.add(mon);
+
+                const screenMat = new THREE.MeshBasicMaterial({ color: status === "Working" ? 0x1d4ed8 : 0x1e293b });
+                const screen = new THREE.Mesh(new THREE.PlaneGeometry(isExecutive ? 0.98 : 0.72, 0.36), screenMat);
+                screen.position.set(0, 1.03, 0.428);
+                screen.rotation.y = Math.PI;
+                suite.add(screen);
+
+                // Ergonomic Office Chair
+                const chairSeat = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.08, 0.46), matChairFabric);
+                chairSeat.position.set(0, 0.44, -0.35);
+                suite.add(chairSeat);
+
+                const chairBack = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.65, 0.07), matChairFabric);
+                chairBack.position.set(0, 0.78, -0.56);
+                suite.add(chairBack);
+
+                // Corporate Humanoid Specialist Figure (Animates only if status === "Working")
+                const statusColor = getStatusColor(status);
+                const matSuit = new THREE.MeshStandardMaterial({ color: isExecutive ? 0x0f172a : 0x334155, roughness: 0.45 });
+                const matBadge = new THREE.MeshBasicMaterial({ color: statusColor });
+
+                const person = new THREE.Group();
+                person.position.set(0, 0, -0.32);
+
+                const torso = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.42, 0.2), matSuit);
+                torso.position.set(0, 0.72, 0);
+                person.add(torso);
+
+                const statusPin = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), matBadge);
+                statusPin.position.set(0.1, 0.82, 0.11);
+                person.add(statusPin);
+
+                const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.4 }));
+                head.position.set(0, 1.06, 0);
+                person.add(head);
+
+                const leftArm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.08), matSuit);
+                leftArm.position.set(-0.22, 0.72, 0.12);
+                leftArm.rotation.x = -0.8;
+                person.add(leftArm);
+
+                const rightArm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.28, 0.08), matSuit);
+                rightArm.position.set(0.22, 0.72, 0.12);
+                rightArm.rotation.x = -0.8;
+                person.add(rightArm);
+
+                suite.add(person);
+
+                // Floating Architectural Room Signboard
+                const signTex = createCorporateRoomSign(title, `${subtitle} • ${status.toUpperCase()}`, getStatusHexStr(status));
+                const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: signTex, transparent: true }));
+                sprite.scale.set(2.5, 0.58, 1);
+                sprite.position.set(0, 2.05, 0);
+                suite.add(sprite);
+
+                // Click Hitbox
+                const hitBox = new THREE.Mesh(new THREE.BoxGeometry(w - 0.2, 1.9, d - 0.2), new THREE.MeshBasicMaterial({ visible: false }));
+                hitBox.position.set(0, 0.95, 0);
+                hitBox.userData = clickMeta;
+                suite.add(hitBox);
+                office3D.clickableMeshes.push(hitBox);
+
+                office3D.agentNodes.push({
+                    status,
+                    head,
+                    leftArm,
+                    rightArm,
+                    phase: x + z
+                });
+
+                building.add(suite);
+            }
+
+            // ==================== ALL 13 ROOMS VISIBLE IN ONE VIEW (MASTER PROMPT 8.3 & 9.2) ====================
+            // Row 1 (North Wing - Executive & Coordination): Owner Control Room, SEIYA PRIME, ATLAS, Central Meeting Room
+            buildOfficeSuite({
+                x: -10.5, z: -6.8, w: 6.8, d: 5.2,
+                title: "OWNER CONTROL ROOM",
+                subtitle: "SINGLE OWNER SUITE",
+                status: "Ready",
+                isExecutive: true,
+                clickMeta: { type: "owner" }
+            });
+
+            buildOfficeSuite({
+                x: -3.4, z: -6.8, w: 6.4, d: 5.2,
+                title: "RUANG SEIYA PRIME",
+                subtitle: "CHIEF AI MANAGER",
+                status: STATE.ai_manager.status,
+                isExecutive: true,
+                clickMeta: { type: "manager" }
+            });
+
+            const agtAtlas = STATE.agents[0];
+            buildOfficeSuite({
+                x: 3.3, z: -6.8, w: 6.0, d: 5.2,
+                title: "RUANG ATLAS",
+                subtitle: "CLIPPER MANAGER",
+                status: agtAtlas.status,
+                isExecutive: true,
+                clickMeta: { type: "agent", id: agtAtlas.id }
+            });
+
+            // Central Coordination Conference Table (North-East)
+            const confGrp = new THREE.Group();
+            confGrp.position.set(10.5, 0, -6.8);
+            const confFloor = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.03, 5.2), matFloorWood);
+            confFloor.position.y = 0.035;
+            confGrp.add(confFloor);
+            const confTable = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.08, 1.5), matDeskWalnut);
+            confTable.position.set(0, 0.75, 0);
+            confGrp.add(confTable);
+            [-1.3, 0, 1.3].forEach(cx => {
+                [-1.1, 1.1].forEach(cz => {
+                    const ch = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.55, 0.42), matChairFabric);
+                    ch.position.set(cx, 0.35, cz);
+                    confGrp.add(ch);
+                });
+            });
+            const confSign = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: createCorporateRoomSign("RUANG KOORDINASI", "BRIEFING & QC REVIEW", "#94a3b8"),
+                transparent: true
+            }));
+            confSign.scale.set(2.5, 0.58, 1);
+            confSign.position.set(0, 2.05, 0);
+            confGrp.add(confSign);
+            building.add(confGrp);
+
+            // Row 2 (Middle Wing - Research & Analysis Specialists): SCOUT, PULSE, CORTEX, CHRONICLE, SPARK
+            const row2Agents = [STATE.agents[1], STATE.agents[2], STATE.agents[3], STATE.agents[4], STATE.agents[5]];
+            const row2X = [-11.4, -5.7, 0, 5.7, 11.4];
+            row2Agents.forEach((agt, i) => {
+                buildOfficeSuite({
+                    x: row2X[i], z: 0.2, w: 5.3, d: 4.8,
+                    title: `RUANG ${agt.name}`,
+                    subtitle: agt.role.toUpperCase(),
+                    status: agt.status,
+                    isExecutive: false,
+                    clickMeta: { type: "agent", id: agt.id }
+                });
+            });
+
+            // Row 3 (South Wing - Production Script, Verification, Reporting, QC & Telegram): RAZOR, VERITAS, SCRIBE, AEGIS, TELEGRAM
+            const row3Agents = [STATE.agents[6], STATE.agents[7], STATE.agents[8], STATE.agents[9], STATE.agents[10]];
+            const row3X = [-11.4, -5.7, 0, 5.7, 11.4];
+            row3Agents.forEach((agt, i) => {
+                buildOfficeSuite({
+                    x: row3X[i], z: 6.6, w: 5.3, d: 4.8,
+                    title: `RUANG ${agt.name}`,
+                    subtitle: agt.role.toUpperCase(),
+                    status: agt.status,
+                    isExecutive: false,
+                    clickMeta: { type: "agent", id: agt.id }
+                });
+            });
+
+            // Orbit / Pan / Zoom & Room Click Interactions (Master Prompt Section 8.7 & 9.4)
+            const dom = renderer.domElement;
+            let downPos = { x: 0, y: 0 };
+            let isRightPan = false;
+
+            dom.addEventListener("contextmenu", e => e.preventDefault());
+            dom.addEventListener("pointerdown", e => {
+                office3D.isDragging = true;
+                isRightPan = (e.button === 2 || e.shiftKey);
+                office3D.prevMouse = { x: e.clientX, y: e.clientY };
+                downPos = { x: e.clientX, y: e.clientY };
+            });
+
+            dom.addEventListener("pointermove", e => {
+                if (!office3D.isDragging) return;
+                const dx = e.clientX - office3D.prevMouse.x;
+                const dy = e.clientY - office3D.prevMouse.y;
+                office3D.prevMouse = { x: e.clientX, y: e.clientY };
+
+                if (isRightPan) {
+                    office3D.target.x -= dx * 0.03;
+                    office3D.target.z -= dy * 0.03;
+                } else {
+                    office3D.spherical.theta -= dx * 0.007;
+                    office3D.spherical.phi -= dy * 0.007;
+                }
+                updateOfficeCamera();
+            });
+
+            window.addEventListener("pointerup", () => {
+                office3D.isDragging = false;
+            });
+
+            dom.addEventListener("wheel", e => {
+                e.preventDefault();
+                office3D.spherical.radius = Math.max(15, Math.min(52, office3D.spherical.radius + e.deltaY * 0.02));
+                updateOfficeCamera();
+            }, { passive: false });
+
+            dom.addEventListener("click", e => {
+                if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 6) return;
+                const rect = dom.getBoundingClientRect();
+                const mouse = new THREE.Vector2(
+                    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+                    -((e.clientY - rect.top) / rect.height) * 2 + 1
+                );
+                const raycaster = new THREE.Raycaster();
+                raycaster.setFromCamera(mouse, camera);
+                const hits = raycaster.intersectObjects(office3D.clickableMeshes, false);
+                if (hits.length > 0) {
+                    const meta = hits[0].object.userData;
+                    if (meta.type === "manager") openManagerInspector();
+                    else if (meta.type === "owner") openOwnerRoomInspector();
+                    else if (meta.type === "agent") openAgentInspector(meta.id);
+                }
+            });
+
+            // Animation Loop: Honest Activity Visualization (Master Prompt Section 9.3: Only animates when status === "Working")
+            function animateOffice() {
+                if (!office3D.renderer) return;
+                office3D.animId = requestAnimationFrame(animateOffice);
+                const t = performance.now() * 0.005;
+
+                office3D.agentNodes.forEach(node => {
+                    if (node.status === "Working") {
+                        node.leftArm.rotation.x = -0.85 + Math.sin(t * 2.2 + node.phase) * 0.12;
+                        node.rightArm.rotation.x = -0.85 - Math.sin(t * 2.2 + node.phase) * 0.12;
+                        node.head.rotation.y = Math.sin(t * 0.6 + node.phase) * 0.15;
+                    } else {
+                        // Standby / Idle: no fake work animation
+                        node.leftArm.rotation.x = -0.55;
+                        node.rightArm.rotation.x = -0.55;
+                        node.head.rotation.y = 0;
+                    }
+                });
+
+                renderer.render(scene, camera);
+            }
+            animateOffice();
+        }
+
+        function renderVirtualOfficeView() {
+            const workingCount = STATE.agents.filter(a => a.status === "Working").length;
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Realistic 3D Isometric Corporate Office Cutaway • All 13 Rooms Visible</span>
+                            <h1 class="text-xl font-extrabold text-white">Virtual Office 3D — SEIYA AI CLIPPER STUDIO</h1>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <span class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/10 font-mono text-zinc-200">
+                                Agen Bekerja: <strong class="text-white">${workingCount}/11</strong>
+                            </span>
+                            <button onclick="office3D.target.set(0,0.4,0); setOfficeCameraPreset('isometric')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">Isometrik Penuh</button>
+                            <button onclick="office3D.target.set(0,0.4,0); setOfficeCameraPreset('top')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">Denah Atas</button>
+                            <button onclick="office3D.target.set(0,0.4,0); setOfficeCameraPreset('front')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">Tampak Depan</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 min-h-[320px] glass-panel rounded-2xl border border-white/15 relative overflow-hidden">
+                        <div id="corporate-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+                        <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                            <div class="px-3 py-1.5 rounded-xl bg-obsidian/85 backdrop-blur-md border border-white/10 text-[11px] text-zinc-300 font-mono">
+                                Drag Kiri: Rotasi • Shift+Drag / Klik Kanan: Pan • Scroll: Zoom • Klik Ruangan: Detail Agen
+                            </div>
+                            <div class="flex items-center gap-3 px-3 py-1.5 rounded-xl bg-obsidian/85 backdrop-blur-md border border-white/10 text-[11px] font-mono">
+                                <span class="text-zinc-300">● Idle/Standby</span>
+                                <span class="text-blue-400">● Working</span>
+                                <span class="text-amber-300">● Waiting</span>
+                                <span class="text-emerald-400">● Completed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 3: AI MANAGER CHAT ====================
+        function renderAIManagerChatView() {
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Direct Executive Command Channel • Manual Command Mode</span>
+                            <h1 class="text-xl font-extrabold text-white">AI Manager Chat — SEIYA PRIME</h1>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 text-xs">
+                            <button onclick="sendChatCommand('Periksa status seluruh agen dan kuota rekomendasi hari ini.')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">Periksa Status Agen</button>
+                            <button onclick="sendChatCommand('SEIYA, cari tren podcast terbaru hari ini.')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">Cari Tren Podcast</button>
+                            <button onclick="sendChatCommand('Lakukan riset kategori teknologi.')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 cursor-pointer">Riset Teknologi</button>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 min-h-0 glass-panel rounded-2xl p-4 flex flex-col overflow-hidden">
+                        <div id="chat-scroll-box" class="flex-1 min-h-0 overflow-y-auto space-y-3 pr-2">
+                            ${STATE.conversations.map(m => `
+                                <div class="flex ${m.sender === 'OWNER' ? 'justify-end' : 'justify-start'}">
+                                    <div class="max-w-2xl rounded-2xl px-4 py-3 text-xs sm:text-sm ${
+                                        m.sender === 'OWNER'
+                                        ? 'bg-zinc-100 text-zinc-950 font-medium'
+                                        : 'bg-zinc-900 border border-white/10 text-zinc-100'
+                                    }">
+                                        <div class="text-[10px] font-mono opacity-70 mb-1">
+                                            ${m.sender} • ${getJakartaTimeString(new Date(m.timestamp))} WIB
+                                        </div>
+                                        <div class="whitespace-pre-line leading-relaxed">${formatTextSafe(m.text)}</div>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+
+                        <form onsubmit="event.preventDefault(); const i = document.getElementById('mgr-chat-input'); sendChatCommand(i.value); i.value='';" class="shrink-0 mt-3 pt-3 border-t border-zinc-800 flex gap-2">
+                            <input type="text" id="mgr-chat-input" placeholder="Berikan perintah kepada SEIYA PRIME (misal: SEIYA, cari tren podcast)..." required
+                                class="flex-1 bg-zinc-950 border border-zinc-800 focus:border-zinc-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-sm cursor-pointer">
+                                Kirim <i class="fa-solid fa-paper-plane ml-1"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 4: AGENT MANAGEMENT (ALL 11 AGENTS + SEIYA PRIME) ====================
+        function renderAgentManagementView() {
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">SEIYA PRIME + 11 Specialized AI Agents</span>
+                            <h1 class="text-xl font-extrabold text-white">Agent Management</h1>
+                        </div>
+                        <button onclick="openManagerInspector()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/15 cursor-pointer">
+                            Chief AI Manager: SEIYA PRIME (${STATE.ai_manager.status})
+                        </button>
+                    </div>
+
+                    <div class="flex-1 min-h-0 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pr-1">
+                        ${STATE.agents.map(agt => `
+                            <div class="glass-panel glass-panel-hover rounded-2xl p-3.5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-[10px] font-mono text-zinc-400">${agt.code} • ${agt.room}</span>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono ${getStatusBadgeClass(agt.status)}">${agt.status}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2.5 mb-2">
+                                        <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center text-zinc-200">
+                                            <i class="fa-solid ${agt.icon}"></i>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <h3 class="text-sm font-bold text-white truncate">${agt.name}</h3>
+                                            <p class="text-[11px] text-zinc-400 truncate">${agt.role}</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-[11px] text-zinc-300 line-clamp-2 mb-2">${agt.description}</p>
+                                    <div class="p-2 rounded-lg bg-obsidian/80 border border-zinc-800 text-[10.5px] text-zinc-400 space-y-0.5">
+                                        <div class="truncate"><strong class="text-zinc-200">Tugas:</strong> ${agt.current_task}</div>
+                                        <div class="truncate"><strong class="text-zinc-200">Aktivitas:</strong> ${agt.last_activity}</div>
+                                        <div class="truncate"><strong class="text-zinc-200">Hasil:</strong> ${agt.last_result}</div>
+                                        ${agt.error ? `<div class="text-rose-400 truncate"><strong>Error:</strong> ${agt.error}</div>` : ''}
+                                    </div>
+                                </div>
+                                <button onclick="openAgentInspector('${agt.id}')" class="mt-2.5 w-full py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold border border-zinc-800 cursor-pointer">
+                                    Inspeksi Agen
+                                </button>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 5: RESEARCH CENTER ====================
+        function renderResearchCenterView() {
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0">
+                        <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Manual Trend Research & Written Material Pipeline</span>
+                        <h1 class="text-xl font-extrabold text-white">Research Center</h1>
+                    </div>
+                    <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 overflow-hidden">
+                        <div class="lg:col-span-5 glass-panel rounded-2xl p-4 overflow-y-auto space-y-3">
+                            <h3 class="text-sm font-bold text-white border-b border-zinc-800 pb-2">Perintah Riset Baru</h3>
+                            <form onsubmit="event.preventDefault(); executeManualResearchCommand({
+                                platform: document.getElementById('rc-platform').value,
+                                category: document.getElementById('rc-category').value,
+                                keyword: document.getElementById('rc-keyword').value
+                            });" class="space-y-3 text-xs">
+                                <div>
+                                    <label class="block text-zinc-300 mb-1">Platform Utama</label>
+                                    <select id="rc-platform" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none">
+                                        <option value="Semua Platform">Semua Platform (YouTube, TikTok, Instagram, Facebook, X)</option>
+                                        <option value="YouTube">YouTube</option>
+                                        <option value="TikTok">TikTok</option>
+                                        <option value="Instagram">Instagram</option>
+                                        <option value="Facebook">Facebook</option>
+                                        <option value="X">X</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-zinc-300 mb-1">Kategori</label>
+                                    <select id="rc-category" class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none">
+                                        ${STATE.system_settings.categories.map(c => `<option value="${c}">${c}</option>`).join("")}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-zinc-300 mb-1">Kata Kunci / URL Video Spesifik</label>
+                                    <input type="text" id="rc-keyword" placeholder="Masukkan kata kunci riset atau URL sumber..."
+                                        class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2 text-white outline-none">
+                                </div>
+                                <button type="submit" class="w-full py-2.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 font-bold text-xs cursor-pointer">
+                                    <i class="fa-solid fa-play mr-1.5"></i> Start Research (Manual Command)
+                                </button>
+                            </form>
+                            <div class="p-3 rounded-xl bg-obsidian/80 border border-zinc-800 text-[11px] text-zinc-400 space-y-1">
+                                <p class="font-semibold text-zinc-200">Aturan Kejujuran & Kepatuhan:</p>
+                                <p>• Hanya menggunakan sumber publik aktual yang dapat diakses sah.</p>
+                                <p>• Tidak mengunduh atau menyimpan file video.</p>
+                                <p>• Skor minimum kelayakan: ${STATE.system_settings.min_score_threshold}/100.</p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-7 glass-panel rounded-2xl p-4 flex flex-col min-h-0 overflow-hidden">
+                            <h3 class="shrink-0 text-sm font-bold text-white mb-2">Riwayat Tugas Riset (${STATE.tasks.length})</h3>
+                            <div class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-1">
+                                ${STATE.tasks.length === 0 ? `
+                                    <div class="p-6 text-center text-xs text-zinc-400 border border-dashed border-zinc-800 rounded-xl">
+                                        Belum ada tugas riset yang dijalankan. Gunakan formulir di kiri untuk memulai perintah pertama.
+                                    </div>
+                                ` : STATE.tasks.map(t => `
+                                    <div class="p-3 rounded-xl bg-obsidian/80 border border-zinc-800 flex items-center justify-between gap-3 text-xs">
+                                        <div>
+                                            <div class="font-mono text-[11px] text-zinc-400">${t.task_id}</div>
+                                            <div class="font-bold text-white">${t.instruction}</div>
+                                        </div>
+                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono ${getStatusBadgeClass(t.status)}">${t.status}</span>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 6: DISCOVERED VIDEOS ====================
+        function renderDiscoveredVideosView() {
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0">
+                        <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">SCOUT & VERITAS — Candidate Metadata Registry (URL Only, Zero Video Storage)</span>
+                        <h1 class="text-xl font-extrabold text-white">Discovered Videos (${STATE.discovered_videos.length})</h1>
+                    </div>
+                    <div class="flex-1 min-h-0 glass-panel rounded-2xl overflow-y-auto p-3">
+                        <table class="w-full text-left text-xs">
+                            <thead class="border-b border-zinc-800 text-zinc-400 font-mono">
+                                <tr>
+                                    <th class="py-2 px-3">ID</th>
+                                    <th class="py-2 px-3">Platform</th>
+                                    <th class="py-2 px-3">Judul & URL Asli</th>
+                                    <th class="py-2 px-3">Kreator</th>
+                                    <th class="py-2 px-3">Kategori</th>
+                                    <th class="py-2 px-3">Verifikasi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-800/70">
+                                ${STATE.discovered_videos.map(v => `
+                                    <tr>
+                                        <td class="py-2 px-3 font-mono text-zinc-400">${v.video_id}</td>
+                                        <td class="py-2 px-3 font-semibold text-white">${v.platform}</td>
+                                        <td class="py-2 px-3">
+                                            <div class="font-bold text-zinc-100">${v.title}</div>
+                                            <a href="${v.source_url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-400 underline break-all">${v.source_url}</a>
+                                        </td>
+                                        <td class="py-2 px-3 text-zinc-300">${v.creator}</td>
+                                        <td class="py-2 px-3 text-zinc-300">${v.category}</td>
+                                        <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-zinc-800 text-zinc-200">${v.verification_status}</span></td>
+                                    </tr>
+                                `).join("") || `<tr><td colspan="6" class="py-8 text-center text-zinc-500">Belum ada kandidat video yang ditemukan.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEWS 7, 8, 9, 10, 11: STRUCTURED WRITTEN MODULES ====================
+        function renderStructuredModuleView(title, subtitle, mode) {
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0">
+                        <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">${subtitle}</span>
+                        <h1 class="text-xl font-extrabold text-white">${title} (${STATE.recommendations.length})</h1>
+                    </div>
+                    <div class="flex-1 min-h-0 overflow-y-auto space-y-3 pr-1">
+                        ${STATE.recommendations.length === 0 ? `
+                            <div class="glass-panel rounded-2xl p-8 text-center text-xs text-zinc-400">
+                                Belum ada materi tertulis pada modul <strong>${title}</strong>. Jalankan <strong>Start Research</strong> untuk membuat rekomendasi baru.
+                            </div>
+                        ` : STATE.recommendations.map(rec => {
+                            let bodyHtml = "";
+                            if (mode === "analysis") {
+                                bodyHtml = `
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-zinc-300">
+                                        <div class="p-3 rounded-xl bg-obsidian/80 border border-zinc-800 space-y-1">
+                                            <div class="font-mono text-[10px] uppercase text-zinc-400">Analisis Tren (PULSE)</div>
+                                            <p><strong>Status Tren:</strong> ${rec.trend_analysis.trend_status}</p>
+                                            <p><strong>Alasan:</strong> ${rec.trend_analysis.reason}</p>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-obsidian/80 border border-zinc-800 space-y-1">
+                                            <div class="font-mono text-[10px] uppercase text-zinc-400">Analisis Konten (CORTEX)</div>
+                                            <p><strong>Topik:</strong> ${rec.content_analysis.topic}</p>
+                                            <p><strong>Pembahasan Utama:</strong> ${rec.content_analysis.main_discussion}</p>
+                                        </div>
+                                    </div>
+                                `;
+                            } else if (mode === "story") {
+                                bodyHtml = `
+                                    <div class="p-3 rounded-xl bg-obsidian/80 border border-zinc-800 text-xs text-zinc-300 space-y-1.5">
+                                        <p><strong>Gambaran Umum:</strong> ${rec.story_summary.overview}</p>
+                                        <p><strong>Pesan Utama:</strong> ${rec.story_summary.main_message}</p>
+                                        <p><strong>Kesimpulan:</strong> ${rec.story_summary.conclusion}</p>
+                                    </div>
+                                `;
+                            } else if (mode === "clipping") {
+                                bodyHtml = `
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-zinc-300">
+                                        <div class="p-3 rounded-xl bg-obsidian/80 border border-zinc-800 space-y-1">
+                                            <div class="font-mono text-[10px] uppercase text-zinc-400">Highlight & Hook (SPARK)</div>
+                                            <p><strong>Hook Utama:</strong> "${rec.highlight_analysis.hook}"</p>
+                                            <p><strong>Momen Menarik:</strong> ${rec.highlight_analysis.interesting_moments}</p>
+                                            <p><strong>Timestamp:</strong> <span class="font-mono text-amber-300">${rec.highlight_analysis.timestamp}</span></p>
+                                        </div>
+                                        <div class="p-3 rounded-xl bg-obsidian/80 border border-zinc-800 space-y-1">
+                                            <div class="font-mono text-[10px] uppercase text-zinc-400">Rekomendasi Klip (RAZOR)</div>
+                                            <p><strong>Fokus Klip:</strong> ${rec.clipping_recommendation.focus}</p>
+                                            <p><strong>Perkiraan Durasi:</strong> ${rec.clipping_recommendation.duration}</p>
+                                            <p><strong>Alasan:</strong> ${rec.clipping_recommendation.reason}</p>
+                                        </div>
+                                    </div>
+                                `;
+                            } else if (mode === "script") {
+                                bodyHtml = `
+                                    <div class="p-3.5 rounded-xl bg-obsidian/80 border border-zinc-800 text-xs text-zinc-200 space-y-2">
+                                        <div class="font-bold text-white">Judul Konsep: ${rec.script.title}</div>
+                                        <p><strong class="text-zinc-400">Hook Pembuka:</strong> ${rec.script.hook}</p>
+                                        <p class="whitespace-pre-line"><strong class="text-zinc-400">Isi Naskah (Pengembangan):</strong>\n${rec.script.body}</p>
+                                        <p><strong class="text-zinc-400">Penutup & CTA:</strong> ${rec.script.closing} — ${rec.script.call_to_action}</p>
+                                    </div>
+                                `;
+                            } else if (mode === "storyboard") {
+                                const scenes = rec.storyboard?.scenes || [];
+                                bodyHtml = `
+                                    <div class="overflow-x-auto rounded-xl border border-zinc-800">
+                                        <table class="w-full text-left text-xs">
+                                            <thead class="bg-obsidian text-zinc-400 font-mono border-b border-zinc-800">
+                                                <tr>
+                                                    <th class="py-2 px-3">Adegan</th>
+                                                    <th class="py-2 px-3">Visual yang Disarankan</th>
+                                                    <th class="py-2 px-3">Narasi / Teks</th>
+                                                    <th class="py-2 px-3">Durasi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-zinc-800/80 text-zinc-200">
+                                                ${scenes.map(sc => `
+                                                    <tr>
+                                                        <td class="py-2 px-3 font-mono font-bold">${sc.scene}</td>
+                                                        <td class="py-2 px-3">${sc.visual}</td>
+                                                        <td class="py-2 px-3">${sc.narration}</td>
+                                                        <td class="py-2 px-3 font-mono text-zinc-400 whitespace-nowrap">${sc.duration}</td>
+                                                    </tr>
+                                                `).join("") || `<tr><td colspan="4" class="py-3 px-3 text-zinc-500">Storyboard teks tersedia pada laporan lengkap.</td></tr>`}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                `;
+                            }
+
+                            return `
+                                <div class="glass-panel rounded-2xl p-4 space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <span class="text-[10px] font-mono text-zinc-400">${rec.video_information.platform} • Skor ${rec.scores.total_score}/100</span>
+                                            <h3 class="text-sm font-bold text-white">${rec.video_information.title}</h3>
+                                        </div>
+                                        <button onclick="openReportModal('${rec.id}')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold border border-zinc-700 cursor-pointer">
+                                            Laporan Lengkap 14 Bagian
+                                        </button>
+                                    </div>
+                                    ${bodyHtml}
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEWS 12, 13, 14, 15: APPROVAL & RE-EVALUATION QUEUES ====================
+        function renderApprovalQueueView(filterType, heading) {
+            const items = STATE.recommendations.filter(r => {
+                if (filterType === "Rejected_Archived") return r.status === "Rejected" || r.status === "Archived";
+                return r.status === filterType;
+            });
+
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Single-Owner Decision & Manual Re-evaluation</span>
+                            <h1 class="text-xl font-extrabold text-white">${heading} (${items.length})</h1>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 min-h-0 overflow-y-auto space-y-2.5 pr-1">
+                        ${items.length === 0 ? `
+                            <div class="glass-panel rounded-2xl p-8 text-center text-xs text-zinc-400">
+                                Tidak ada rekomendasi pada daftar <strong>${heading}</strong>.
+                            </div>
+                        ` : items.map(rec => `
+                            <div class="glass-panel rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                                <div class="space-y-1 min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                                        <span class="text-white font-bold">${rec.video_information.platform}</span>
+                                        <span class="text-zinc-400">• ${rec.video_information.category}</span>
+                                        <span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-white font-bold">Skor ${rec.scores.total_score}/100 (${getScoreCategoryLabel(rec.scores.total_score)})</span>
+                                        <span class="px-2 py-0.5 rounded-full ${getStatusBadgeClass(rec.status)}">${rec.status}</span>
+                                    </div>
+                                    <h3 class="text-sm font-bold text-white">${rec.video_information.title}</h3>
+                                    <p class="text-xs text-zinc-300 line-clamp-2">${rec.story_summary.overview}</p>
+                                    <a href="${rec.video_information.url}" target="_blank" class="inline-block text-[11px] text-zinc-400 underline truncate max-w-full">${rec.video_information.url}</a>
+                                </div>
+
+                                <div class="shrink-0 flex flex-wrap items-center gap-2">
+                                    <button onclick="openReportModal('${rec.id}')" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold border border-zinc-700 cursor-pointer">
+                                        Detail & Naskah
+                                    </button>
+                                    ${filterType === "Deferred" ? `
+                                        <button onclick="runManualReevaluation('${rec.id}')" class="px-3 py-1.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-bold cursor-pointer">
+                                            <i class="fa-solid fa-rotate mr-1"></i> Run Re-evaluation
+                                        </button>
+                                    ` : ''}
+                                    ${(rec.status === "Waiting Approval" || rec.status === "Deferred") ? `
+                                        <button onclick="decideRecommendation('${rec.id}', 'Approved')" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold cursor-pointer">Approve</button>
+                                        <button onclick="decideRecommendation('${rec.id}', 'Deferred')" class="px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-bold cursor-pointer">Defer</button>
+                                        <button onclick="decideRecommendation('${rec.id}', 'Rejected')" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer">Reject</button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 16: ACTIVITY LOGS ====================
+        function renderActivityLogsView() {
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0">
+                        <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Google Drive Audit & Task Trail</span>
+                        <h1 class="text-xl font-extrabold text-white">Activity Logs (${STATE.activity_logs.length})</h1>
+                    </div>
+                    <div class="flex-1 min-h-0 glass-panel rounded-2xl overflow-y-auto p-3">
+                        <table class="w-full text-left text-xs">
+                            <thead class="border-b border-zinc-800 text-zinc-400 font-mono">
+                                <tr>
+                                    <th class="py-2 px-3">Waktu (WIB)</th>
+                                    <th class="py-2 px-3">Task ID</th>
+                                    <th class="py-2 px-3">Agen</th>
+                                    <th class="py-2 px-3">Aktivitas</th>
+                                    <th class="py-2 px-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-800/70">
+                                ${STATE.activity_logs.map(l => `
+                                    <tr>
+                                        <td class="py-2 px-3 font-mono text-zinc-400 whitespace-nowrap">${getJakartaTimeString(new Date(l.timestamp))}</td>
+                                        <td class="py-2 px-3 font-mono text-zinc-300 whitespace-nowrap">${l.task_id}</td>
+                                        <td class="py-2 px-3 font-bold text-white whitespace-nowrap">${l.agent}</td>
+                                        <td class="py-2 px-3 text-zinc-200">${l.activity}</td>
+                                        <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-mono ${getStatusBadgeClass(l.status)}">${l.status}</span></td>
+                                    </tr>
+                                `).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 17: TELEGRAM CENTER ====================
+        function renderTelegramCenterView() {
+            const latestRec = STATE.recommendations[0];
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">AGENT 11 — Telegram Owner Command & Report Delivery</span>
+                            <h1 class="text-xl font-extrabold text-white">Telegram Center</h1>
+                        </div>
+                        ${latestRec ? `
+                            <button onclick="sendReportToTelegram('${latestRec.id}')" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold cursor-pointer">
+                                <i class="fa-brands fa-telegram mr-1.5"></i> Send Latest Telegram Report
+                            </button>
+                        ` : ''}
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 min-h-0 overflow-hidden">
+                        <div class="lg:col-span-5 glass-panel rounded-2xl p-4 space-y-3 overflow-y-auto text-xs">
+                            <h3 class="text-sm font-bold text-white">Perintah Bot Telegram Terverifikasi</h3>
+                            <p class="text-zinc-400">Hanya merespons <code class="text-zinc-200">TELEGRAM_OWNER_CHAT_ID</code> yang terdaftar di environment backend:</p>
+                            <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 font-mono text-[11px] text-zinc-200 space-y-1">
+                                <div>/start • /help — Panduan & verifikasi Owner</div>
+                                <div>/status — Status SEIYA PRIME & sistem</div>
+                                <div>/agents — Status 11 AI Agent</div>
+                                <div>/research [kategori] — Mulai riset manual</div>
+                                <div>/report — Kirim laporan terbaru</div>
+                                <div>/quota — Cek kuota harian WIB</div>
+                                <div>/reevaluate — Evaluasi ulang antrean tertunda</div>
+                                <div>/stop • /cancel — Hentikan tugas aktif</div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 glass-panel rounded-2xl p-4 flex flex-col min-h-0 overflow-hidden">
+                            <h3 class="shrink-0 text-sm font-bold text-white mb-2">Log Pengiriman Telegram (${STATE.telegram_logs.length})</h3>
+                            <div class="flex-1 min-h-0 overflow-y-auto space-y-2">
+                                ${STATE.telegram_logs.length === 0 ? `
+                                    <div class="p-6 text-center text-xs text-zinc-400 border border-dashed border-zinc-800 rounded-xl">
+                                        Belum ada riwayat pengiriman laporan ke Telegram.
+                                    </div>
+                                ` : STATE.telegram_logs.map(tg => `
+                                    <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 flex items-center justify-between text-xs">
+                                        <div>
+                                            <div class="font-bold text-white">${tg.title}</div>
+                                            <div class="text-zinc-400 text-[11px]">${tg.detail}</div>
+                                        </div>
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono ${getStatusBadgeClass(tg.status === 'Sent' ? 'Completed' : 'Failed')}">${tg.status}</span>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 18: GOOGLE DRIVE CENTER ====================
+        function renderGoogleDriveCenterView() {
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Google Drive API Structured File-Based Database (Written Data Only)</span>
+                            <h1 class="text-xl font-extrabold text-white">Google Drive Center</h1>
+                        </div>
+                        <a href="${backendHealth.drive_folder_url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-bold">
+                            <i class="fa-brands fa-google-drive mr-1.5"></i> Open Google Drive
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 flex-1 min-h-0 overflow-hidden">
+                        <div class="lg:col-span-5 glass-panel rounded-2xl p-4 overflow-y-auto text-xs space-y-2">
+                            <h3 class="text-sm font-bold text-white">Struktur Folder Resmi (Tanpa Arsip Video)</h3>
+                            <pre class="p-3 rounded-xl bg-obsidian border border-zinc-800 font-mono text-[11px] text-zinc-300 leading-relaxed">SEIYA_AI_CLIPPER_STUDIO/
+├── 00_SYSTEM_CONFIG/
+├── 01_DATABASE/ (master_index.json)
+├── 02_RESEARCH_RESULTS/
+├── 03_VIDEO_ANALYSIS/
+├── 04_STORY_SUMMARIES/
+├── 05_CLIPPING_RECOMMENDATIONS/
+├── 06_SCRIPTS/
+├── 07_STORYBOARDS/
+├── 08_QC_REPORTS/
+├── 09_OWNER_APPROVALS/
+├── 10_DAILY_REPORTS/
+├── 11_TELEGRAM_REPORTS/
+├── 12_EXPORT_TXT/
+├── 13_BACKUPS/
+└── 14_ARCHIVES/</pre>
+                        </div>
+                        <div class="lg:col-span-7 glass-panel rounded-2xl p-4 flex flex-col min-h-0 overflow-hidden">
+                            <h3 class="shrink-0 text-sm font-bold text-white mb-2">Indeks File Tertulis (${STATE.drive_files.length})</h3>
+                            <div class="flex-1 min-h-0 overflow-y-auto space-y-2">
+                                ${STATE.drive_files.map(f => `
+                                    <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 flex items-center justify-between gap-2 text-xs">
+                                        <div class="min-w-0">
+                                            <div class="font-mono text-[11px] text-zinc-200 truncate">${f.path}</div>
+                                            <div class="text-[10px] text-zinc-400">${f.type} • ${f.updated_at}</div>
+                                        </div>
+                                        <span class="shrink-0 px-2 py-0.5 rounded bg-zinc-900 border border-zinc-700 text-[10px] font-mono text-zinc-300">${f.status}</span>
+                                    </div>
+                                `).join("")}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 19: REPORT DOWNLOAD CENTER ====================
+        function renderReportDownloadCenterView() {
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Written Documents Only • TXT, Markdown, JSON, CSV</span>
+                            <h1 class="text-xl font-extrabold text-white">Report Download Center</h1>
+                        </div>
+                        <button onclick="exportAllRecommendationsCSV()" class="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700 text-xs font-semibold cursor-pointer">
+                            <i class="fa-solid fa-file-csv mr-1"></i> Export Ringkasan CSV
+                        </button>
+                    </div>
+                    <div class="flex-1 min-h-0 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pr-1">
+                        ${STATE.recommendations.length === 0 ? `
+                            <div class="col-span-full glass-panel rounded-2xl p-8 text-center text-xs text-zinc-400">
+                                Belum ada dokumen laporan tertulis. Jalankan <strong>Start Research</strong> untuk menghasilkan laporan 14 bagian.
+                            </div>
+                        ` : STATE.recommendations.map(rec => `
+                            <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between gap-3">
+                                <div>
+                                    <div class="text-[10px] font-mono text-zinc-400 mb-1">SEIYA_REPORT_${rec.video_information.category.toUpperCase().replace(/\s+/g,'_')}_${getJakartaDateString()}.txt</div>
+                                    <h3 class="text-sm font-bold text-white line-clamp-2">${rec.video_information.title}</h3>
+                                    <p class="text-[11px] text-zinc-400 mt-1">${rec.video_information.platform} • Skor ${rec.scores.total_score}/100</p>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button onclick="currentReportRecId='${rec.id}'; downloadReportFormat('txt')" class="flex-1 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-bold text-xs cursor-pointer">TXT</button>
+                                    <button onclick="currentReportRecId='${rec.id}'; downloadReportFormat('md')" class="flex-1 py-1.5 rounded-lg bg-zinc-900 text-zinc-200 border border-zinc-700 text-xs font-semibold cursor-pointer">MD</button>
+                                    <button onclick="currentReportRecId='${rec.id}'; downloadReportFormat('json')" class="flex-1 py-1.5 rounded-lg bg-zinc-900 text-zinc-200 border border-zinc-700 text-xs font-semibold cursor-pointer">JSON</button>
+                                    <button onclick="openReportModal('${rec.id}')" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 text-white text-xs cursor-pointer" title="Baca"><i class="fa-solid fa-eye"></i></button>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== VIEW 20: SYSTEM SETTINGS ====================
+        function renderSystemSettingsView() {
+            const w = STATE.system_settings.weights;
+            return `
+                <div class="h-full flex flex-col gap-3 overflow-hidden">
+                    <div class="shrink-0">
+                        <span class="text-[11px] font-mono text-zinc-400 uppercase tracking-widest">Manual Command Configuration, Quota & Scoring Weights</span>
+                        <h1 class="text-xl font-extrabold text-white">System Settings</h1>
+                    </div>
+                    <div class="flex-1 min-h-0 glass-panel rounded-2xl p-5 overflow-y-auto space-y-4 text-xs">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-xl bg-obsidian/80 border border-zinc-800 space-y-2.5">
+                                <h3 class="text-sm font-bold text-white">Kuota Harian & Ambang Kelayakan</h3>
+                                <div>
+                                    <label class="block text-zinc-400 mb-1">Maksimal Rekomendasi Baru / Hari (WIB)</label>
+                                    <div class="flex gap-2">
+                                        <input type="number" id="set-max-quota" min="1" max="50" value="${STATE.system_settings.max_daily_recommendations}"
+                                            class="w-28 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 text-white font-mono">
+                                        <button onclick="updateDailyQuotaSetting()" class="px-3 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-bold cursor-pointer">Simpan Kuota</button>
+                                    </div>
+                                </div>
+                                <p class="text-zinc-400">Skor Minimum Rekomendasi: <strong class="text-white">${STATE.system_settings.min_score_threshold} / 100</strong></p>
+                                <p class="text-zinc-400">Mode Operasi: <strong class="text-emerald-400">Manual Command Mode (Tanpa Cron/Timer)</strong></p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-obsidian/80 border border-zinc-800 space-y-1.5">
+                                <h3 class="text-sm font-bold text-white">Rumus Penilaian Hybrid (6 Kriteria)</h3>
+                                <p class="text-zinc-300">• Viral Potential: <strong>${w.viral_potential}%</strong></p>
+                                <p class="text-zinc-300">• Trend Strength: <strong>${w.trend_strength}%</strong></p>
+                                <p class="text-zinc-300">• Story Appeal: <strong>${w.story_appeal}%</strong></p>
+                                <p class="text-zinc-300">• Hook Strength: <strong>${w.hook_strength}%</strong></p>
+                                <p class="text-zinc-300">• Clipping Potential: <strong>${w.clipping_potential}%</strong></p>
+                                <p class="text-zinc-300">• Relevance & Feasibility: <strong>${w.relevance_feasibility}%</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-obsidian/80 border border-zinc-800 space-y-2.5">
+                            <h3 class="text-sm font-bold text-white">Kategori Riset Aktif</h3>
+                            <div class="flex flex-wrap gap-2">
+                                ${STATE.system_settings.categories.map((cat, idx) => `
+                                    <span class="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-700 text-zinc-200 flex items-center gap-2">
+                                        ${cat}
+                                        <button onclick="removeCategory(${idx})" class="text-zinc-500 hover:text-rose-400 cursor-pointer">&times;</button>
+                                    </span>
+                                `).join("")}
+                            </div>
+                            <form onsubmit="event.preventDefault(); addNewCategory();" class="flex gap-2 pt-1 max-w-md">
+                                <input type="text" id="new-cat-input" placeholder="Tambah kategori riset baru..." class="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-1.5 text-white outline-none">
+                                <button type="submit" class="px-3.5 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-semibold cursor-pointer">Tambah</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function updateDailyQuotaSetting() {
+            const val = Math.max(1, Math.min(50, parseInt(document.getElementById("set-max-quota").value, 10) || 10));
+            STATE.system_settings.max_daily_recommendations = val;
+            const today = getJakartaDateString();
+            if (STATE.daily_quotas[today]) STATE.daily_quotas[today].max_limit = val;
+            saveLocalCache();
+            renderCurrentPage();
+            showToast(`Kuota harian diperbarui menjadi maksimal ${val} rekomendasi/hari.`, "success");
+        }
+
+        function addNewCategory() {
+            const inp = document.getElementById("new-cat-input");
+            const val = (inp.value || "").trim();
+            if (!val) return;
+            if (!STATE.system_settings.categories.includes(val)) {
+                STATE.system_settings.categories.push(val);
+                saveLocalCache();
+                renderCurrentPage();
+                showToast(`Kategori "${val}" ditambahkan.`, "success");
+            }
+            inp.value = "";
+        }
+
+        function removeCategory(idx) {
+            if (STATE.system_settings.categories.length <= 1) return;
+            STATE.system_settings.categories.splice(idx, 1);
+            saveLocalCache();
+            renderCurrentPage();
+        }
+
+        // ==================== INSPECTORS & 14-SECTION REPORT MODAL ====================
+        function openOwnerRoomInspector() {
+            document.getElementById("modal-agent-icon").innerHTML = `<i class="fa-solid fa-user-shield"></i>`;
+            document.getElementById("modal-agent-code").textContent = "EXECUTIVE SUITE";
+            document.getElementById("modal-agent-name").textContent = "Owner Control Room";
+            document.getElementById("modal-agent-role").textContent = "Single Owner • Pengambil Keputusan Tertinggi";
+            document.getElementById("modal-agent-body").innerHTML = `
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 text-zinc-300">
+                    Pusat kendali Owner untuk memberikan perintah manual kepada SEIYA PRIME, meninjau rekomendasi tertulis, menyetujui/menunda/menolak hasil kurasi, dan mengunduh naskah serta storyboard teks.
+                </div>
+            `;
+            openModal("agent-modal");
+        }
+
+        function openManagerInspector() {
+            const m = STATE.ai_manager;
+            document.getElementById("modal-agent-icon").innerHTML = `<i class="fa-solid fa-user-tie"></i>`;
+            document.getElementById("modal-agent-code").textContent = m.code;
+            document.getElementById("modal-agent-name").textContent = m.name;
+            document.getElementById("modal-agent-role").textContent = `${m.role} • Status: ${m.status}`;
+            document.getElementById("modal-agent-body").innerHTML = `
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 text-zinc-300">
+                    AI Manager dan pusat koordinasi SEIYA AI CLIPPER STUDIO. Memahami perintah Owner, membagi tugas kepada ATLAS dan 10 spesialis lainnya, mengawasi Gemini API serta penyimpanan Google Drive.
+                </div>
+                <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800">
+                    <div class="text-xs text-zinc-400">Status Saat Ini:</div>
+                    <div class="text-sm font-bold text-white mt-0.5">${m.current_task}</div>
+                </div>
+            `;
+            openModal("agent-modal");
+        }
+
+        function openAgentInspector(agentId) {
+            const agt = STATE.agents.find(a => a.id === agentId);
+            if (!agt) return;
+            document.getElementById("modal-agent-icon").innerHTML = `<i class="fa-solid ${agt.icon}"></i>`;
+            document.getElementById("modal-agent-code").textContent = `${agt.code} • ${agt.room}`;
+            document.getElementById("modal-agent-name").textContent = agt.name;
+            document.getElementById("modal-agent-role").textContent = `${agt.role} • Status: ${agt.status}`;
+            document.getElementById("modal-agent-body").innerHTML = `
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 text-zinc-300">${agt.description}</div>
+                <div class="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1 text-xs">
+                    <div><strong class="text-zinc-400">Tugas Aktif:</strong> <span class="text-white">${agt.current_task}</span></div>
+                    <div><strong class="text-zinc-400">Aktivitas Terakhir:</strong> <span class="text-zinc-200">${agt.last_activity}</span></div>
+                    <div><strong class="text-zinc-400">Hasil Terakhir:</strong> <span class="text-zinc-200">${agt.last_result}</span></div>
+                    ${agt.error ? `<div class="text-rose-400"><strong>Error:</strong> ${agt.error}</div>` : ''}
+                </div>
+            `;
+            openModal("agent-modal");
+        }
+
+        let currentReportRecId = null;
+
+        function openReportModal(recId) {
+            const rec = STATE.recommendations.find(r => r.id === recId);
+            if (!rec) return;
+            currentReportRecId = rec.id;
+            const s = rec.scores;
+
+            document.getElementById("report-modal-title").textContent = `Laporan Lengkap 14 Bagian — ${rec.video_information.title}`;
+            document.getElementById("printable-report-area").innerHTML = `
+                <div class="space-y-4 text-xs text-zinc-200">
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800">
+                        <div class="font-mono text-[10px] text-zinc-400">1. EXECUTIVE SUMMARY</div>
+                        <p class="mt-1">${rec.executive_summary || rec.story_summary.overview}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800">
+                        <div class="font-mono text-[10px] text-zinc-400">2. INFORMASI VIDEO SUMBER (NON-UNDUH)</div>
+                        <p class="mt-1"><strong>Judul:</strong> ${rec.video_information.title} • <strong>Platform:</strong> ${rec.video_information.platform} • <strong>Kreator:</strong> ${rec.video_information.creator}</p>
+                        <p><strong>URL Asli:</strong> <a href="${rec.video_information.url}" target="_blank" class="underline text-zinc-100">${rec.video_information.url}</a></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800">
+                        <div class="font-mono text-[10px] text-zinc-400">3. ANALISIS TREN & 4. ANALISIS ISI</div>
+                        <p class="mt-1"><strong>Tren:</strong> ${rec.trend_analysis.reason}</p>
+                        <p class="mt-1"><strong>Isi Konten:</strong> ${rec.content_analysis.main_discussion}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800">
+                        <div class="font-mono text-[10px] text-zinc-400">5. RINGKASAN CERITA</div>
+                        <p class="mt-1">${rec.story_summary.overview} — <em>${rec.story_summary.conclusion}</em></p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800">
+                        <div class="font-mono text-[10px] text-zinc-400">6. HIGHLIGHT & HOOK • 7. REKOMENDASI CLIPPING</div>
+                        <p class="mt-1"><strong>Hook:</strong> "${rec.highlight_analysis.hook}" • <strong>Timestamp:</strong> <span class="font-mono text-amber-300">${rec.highlight_analysis.timestamp}</span></p>
+                        <p class="mt-1"><strong>Fokus Klip:</strong> ${rec.clipping_recommendation.focus} (${rec.clipping_recommendation.duration})</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800 space-y-1">
+                        <div class="font-mono text-[10px] text-zinc-400">8. NASKAH VIDEO (MATERI TERTULIS)</div>
+                        <p><strong>Judul Konsep:</strong> ${rec.script.title}</p>
+                        <p><strong>Hook Pembuka:</strong> ${rec.script.hook}</p>
+                        <p class="whitespace-pre-line">${rec.script.body}</p>
+                        <p><strong>Penutup & CTA:</strong> ${rec.script.closing} (${rec.script.call_to_action})</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800">
+                        <div class="font-mono text-[10px] text-zinc-400 mb-2">9. STORYBOARD TEKS (PANDUAN ADEGAN TERTULIS)</div>
+                        ${(rec.storyboard?.scenes || []).map(sc => `
+                            <div class="py-1 border-b border-zinc-800/70"><strong>Adegan ${sc.scene} (${sc.duration}):</strong> [${sc.visual}] — "${sc.narration}"</div>
+                        `).join("")}
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800">
+                        <div class="font-mono text-[10px] text-zinc-400">10. STRATEGI KONTEN • 11. SKOR (${s.total_score}/100 — ${getScoreCategoryLabel(s.total_score)})</div>
+                        <p class="mt-1"><strong>Caption & Hashtag:</strong> ${rec.content_strategy?.caption || '-'} ${rec.content_strategy?.hashtags || ''}</p>
+                        <p class="mt-1 font-mono text-[11px]">Viral: ${s.viral_potential} | Tren: ${s.trend_strength} | Cerita: ${s.story_appeal} | Hook: ${s.hook_strength} | Klip: ${s.clipping_potential} | Relevansi: ${s.relevance_feasibility}</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-obsidian border border-zinc-800">
+                        <div class="font-mono text-[10px] text-zinc-400">12. QUALITY CONTROL • 13. EVALUASI AI • 14. SARAN OWNER</div>
+                        <p class="mt-1"><strong>Status QC (AEGIS):</strong> ${rec.quality_control.status} — ${rec.quality_control.notes}</p>
+                        <p class="mt-1"><strong>Saran Owner:</strong> ${rec.owner_advice || 'Gunakan naskah dan storyboard teks di atas sebagai panduan produksi mandiri.'}</p>
+                    </div>
+                </div>
+            `;
+            openModal("report-modal");
+        }
+
+        function buildFormattedReportText(rec) {
+            const s = rec.scores;
+            return [
+                `====================================================================`,
+                `SEIYA AI CLIPPER STUDIO v2.2 — LAPORAN REKOMENDASI & NASKAH TERTULIS`,
+                `====================================================================`,
+                `1. EXECUTIVE SUMMARY`,
+                `${rec.executive_summary || rec.story_summary.overview}`,
+                ``,
+                `2. INFORMASI VIDEO SUMBER`,
+                `- Judul: ${rec.video_information.title}`,
+                `- Platform: ${rec.video_information.platform}`,
+                `- Kreator: ${rec.video_information.creator}`,
+                `- Kategori: ${rec.video_information.category}`,
+                `- URL Asli: ${rec.video_information.url}`,
+                ``,
+                `3. ANALISIS TREN`,
+                `- Status: ${rec.trend_analysis.trend_status}`,
+                `- Alasan: ${rec.trend_analysis.reason}`,
+                ``,
+                `4. ANALISIS ISI`,
+                `- Topik: ${rec.content_analysis.topic}`,
+                `- Pembahasan: ${rec.content_analysis.main_discussion}`,
+                ``,
+                `5. RINGKASAN CERITA`,
+                `- Ringkasan: ${rec.story_summary.overview}`,
+                `- Pesan Utama: ${rec.story_summary.main_message}`,
+                `- Kesimpulan: ${rec.story_summary.conclusion}`,
+                ``,
+                `6. HIGHLIGHT DAN HOOK`,
+                `- Hook: ${rec.highlight_analysis.hook}`,
+                `- Momen Menarik: ${rec.highlight_analysis.interesting_moments}`,
+                `- Timestamp: ${rec.highlight_analysis.timestamp}`,
+                ``,
+                `7. REKOMENDASI CLIPPING`,
+                `- Durasi Perkiraan: ${rec.clipping_recommendation.duration}`,
+                `- Fokus Klip: ${rec.clipping_recommendation.focus}`,
+                `- Alasan: ${rec.clipping_recommendation.reason}`,
+                ``,
+                `8. NASKAH VIDEO (MATERI PENGEMBANGAN TERTULIS)`,
+                `- Judul Konsep: ${rec.script.title}`,
+                `- Hook Pembuka: ${rec.script.hook}`,
+                `- Isi Naskah:\n${rec.script.body}`,
+                `- Penutup: ${rec.script.closing}`,
+                `- Call to Action: ${rec.script.call_to_action}`,
+                ``,
+                `9. STORYBOARD TEKS`,
+                ...(rec.storyboard?.scenes || []).map(sc => `Adegan ${sc.scene} | Visual: ${sc.visual} | Narasi: ${sc.narration} | Durasi: ${sc.duration}`),
+                ``,
+                `10. STRATEGI KONTEN`,
+                `- Caption: ${rec.content_strategy?.caption || '-'}`,
+                `- Hashtag: ${rec.content_strategy?.hashtags || '-'}`,
+                ``,
+                `11. SKOR PENILAIAN (${s.total_score}/100 — ${getScoreCategoryLabel(s.total_score)})`,
+                `- Viral Potential (25%): ${s.viral_potential}`,
+                `- Trend Strength (20%): ${s.trend_strength}`,
+                `- Story Appeal (15%): ${s.story_appeal}`,
+                `- Hook Strength (15%): ${s.hook_strength}`,
+                `- Clipping Potential (15%): ${s.clipping_potential}`,
+                `- Relevance & Feasibility (10%): ${s.relevance_feasibility}`,
+                ``,
+                `12. QUALITY CONTROL (AEGIS): ${rec.quality_control.status} — ${rec.quality_control.notes}`,
+                `13. EVALUASI AI & 14. SARAN OWNER: ${rec.owner_advice || 'Siap diproduksi secara mandiri oleh Owner.'}`
+            ].join("\n");
+        }
+
+        function downloadReportFormat(ext) {
+            const rec = STATE.recommendations.find(r => r.id === currentReportRecId);
+            if (!rec) return;
+            const catSlug = (rec.video_information.category || "GENERAL").toUpperCase().replace(/[^A-Z0-9]+/g, "_");
+            const fileName = `SEIYA_REPORT_${catSlug}_${getJakartaDateString()}.${ext}`;
+            const content = ext === "json" ? JSON.stringify(rec, null, 2) : buildFormattedReportText(rec);
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = fileName;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`File tertulis ${fileName} berhasil diunduh.`, "success");
+        }
+
+        function exportAllRecommendationsCSV() {
+            const header = ["Task_ID", "Title", "Platform", "Creator", "Category", "URL", "Total_Score", "Status"];
+            const rows = STATE.recommendations.map(r => [
+                r.task_id || "",
+                `"${(r.video_information.title || "").replace(/"/g, '""')}"`,
+                r.video_information.platform,
+                `"${(r.video_information.creator || "").replace(/"/g, '""')}"`,
+                r.video_information.category,
+                r.video_information.url,
+                r.scores.total_score,
+                r.status
+            ].join(","));
+            const csv = [header.join(","), ...rows].join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `SEIYA_REPORT_ALL_${getJakartaDateString()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Ekspor CSV selesai.", "success");
+        }
+
+        function sendSingleReportTelegram() {
+            if (currentReportRecId) sendReportToTelegram(currentReportRecId);
+        }
+
+        // ==================== UI HELPERS ====================
+        function getScoreCategoryLabel(score) {
+            if (score >= 90) return "Sangat tinggi";
+            if (score >= 75) return "Tinggi";
+            if (score >= 50) return "Layak dipertimbangkan";
+            return "Tidak direkomendasikan";
+        }
+
+        function getStatusBadgeClass(status) {
+            switch (status) {
+                case "Working":
+                case "Processing": return "bg-blue-500/20 text-blue-300 border border-blue-500/40";
+                case "Waiting":
+                case "Waiting Approval":
+                case "Deferred": return "bg-amber-500/20 text-amber-300 border border-amber-500/40";
+                case "Completed":
+                case "Approved":
+                case "Ready": return "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+                case "Failed":
+                case "Rejected":
+                case "Cancelled": return "bg-rose-500/20 text-rose-300 border border-rose-500/40";
+                default: return "bg-zinc-800 text-zinc-300 border border-zinc-700";
+            }
+        }
+
+        function formatTextSafe(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+        }
+
+        function updateTopAndSidebarStatus() {
+            const today = getJakartaDateString();
+            const q = STATE.daily_quotas[today] || { count: 0, max_limit: STATE.system_settings.max_daily_recommendations };
+            const pct = Math.min(100, Math.round((q.count / q.max_limit) * 100));
+
+            const sbText = document.getElementById("sidebar-quota-text");
+            const sbBar = document.getElementById("sidebar-quota-bar");
+            const sbMini = document.getElementById("sidebar-mini-quota");
+            const mobQ = document.getElementById("mobile-quota-badge");
+
+            if (sbText) sbText.textContent = `${q.count} / ${q.max_limit}`;
+            if (sbBar) sbBar.style.width = `${pct}%`;
+            if (sbMini) sbMini.textContent = `${q.count}/${q.max_limit}`;
+            if (mobQ) mobQ.textContent = `${q.count}/${q.max_limit} Kuota`;
+
+            const isBusy = STATE.active_task && STATE.active_task.status === "Processing";
+            const stText = document.getElementById("system-standby-text");
+            const stDot = document.getElementById("system-standby-dot");
+            const btnStart = document.getElementById("btn-start-research");
+            const btnStop = document.getElementById("btn-stop-task");
+            const btnCancel = document.getElementById("btn-cancel-task");
+
+            if (stText && stDot) {
+                if (isBusy) {
+                    stText.textContent = `PROCESSING — ${STATE.active_task.task_id}`;
+                    stDot.className = "w-2 h-2 rounded-full bg-blue-400 animate-ping";
+                } else {
+                    stText.textContent = "READY / STANDBY — WAITING FOR OWNER COMMAND";
+                    stDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                }
+            }
+
+            if (btnStart && btnStop && btnCancel) {
+                btnStart.classList.toggle("hidden", isBusy);
+                btnStop.classList.toggle("hidden", !isBusy);
+                btnStop.classList.toggle("flex", isBusy);
+                btnCancel.classList.toggle("hidden", !isBusy);
+                btnCancel.classList.toggle("flex", isBusy);
+            }
+        }
+
+        function openStartResearchModal() {
+            const sel = document.getElementById("cmd-category");
+            if (sel) {
+                sel.innerHTML = STATE.system_settings.categories.map(c => `<option value="${c}">${c}</option>`).join("");
+            }
+            openModal("research-modal");
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.remove("hidden");
+                el.classList.add("flex");
+            }
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.add("hidden");
+                el.classList.remove("flex");
+            }
+        }
+
+        function toggleSidebar() {
+            const sb = document.getElementById("sidebar");
+            if (!sb) return;
+            if (window.innerWidth < 1024) {
+                sb.classList.toggle("-translate-x-full");
+            } else {
+                isSidebarCollapsed = !isSidebarCollapsed;
+                sb.classList.toggle("w-72", !isSidebarCollapsed);
+                sb.classList.toggle("w-16", isSidebarCollapsed);
+                document.querySelectorAll(".sidebar-expanded-only").forEach(el => el.classList.toggle("hidden", isSidebarCollapsed));
+                document.querySelectorAll(".sidebar-minimized-only").forEach(el => {
+                    el.classList.toggle("hidden", !isSidebarCollapsed);
+                    el.classList.toggle("flex", isSidebarCollapsed);
+                });
+                renderSidebarMenu();
+                if (currentPage === "virtual-office") {
+                    setTimeout(() => init3DCorporateOffice(), 300);
+                }
+            }
+        }
+
+        function showToast(msg, type = "info") {
+            const box = document.getElementById("toast-container");
+            if (!box) return;
+            const map = {
+                success: "border-emerald-500/40 bg-carbon/95 text-emerald-300",
+                error: "border-rose-500/40 bg-carbon/95 text-rose-300",
+                warning: "border-amber-500/40 bg-carbon/95 text-amber-300",
+                info: "border-white/15 bg-carbon/95 text-zinc-200"
+            };
+            const el = document.createElement("div");
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-medium backdrop-blur-md transition-opacity duration-300 ${map[type] || map.info}`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                setTimeout(() => el.remove(), 300);
+            }, 3600);
+        }
+
+        function logoutOwner() {
+            OWNER_TOKEN = "";
+            sessionStorage.removeItem("SEIYA_V22_TOKEN");
+            document.getElementById("app-shell").classList.add("hidden");
+            document.getElementById("auth-gate").classList.remove("hidden");
+        }
+
+        // ==================== INITIALIZATION (ZERO BACKGROUND RESEARCH TIMERS) ====================
+        document.addEventListener("DOMContentLoaded", async () => {
+            await checkBackendHealth();
+
+            // Display-only Jakarta clock (strictly UI clock, zero research/API calls)
+            const tickDisplayClock = () => {
+                const c = document.getElementById("jakarta-clock");
+                if (c) c.textContent = `${getJakartaTimeString()} WIB`;
+            };
+            tickDisplayClock();
+            setInterval(tickDisplayClock, 1000);
+
+            const loginForm = document.getElementById("owner-login-form");
+            if (loginForm) {
+                loginForm.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const ownerId = document.getElementById("owner-id-input").value.trim() || "OWNER-SEIYA-01";
+                    const pass = document.getElementById("owner-pass-input").value.trim();
+
+                    if (isBackendConnected) {
+                        try {
+                            const authRes = await fetch("/api", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ action: "verify_owner", payload: { owner_id: ownerId, passcode: pass } })
+                            });
+                            const authData = await authRes.json();
+                            if (!authRes.ok) {
+                                showToast(authData.error || "Autentikasi Owner ditolak.", "error");
+                                return;
+                            }
+                            OWNER_TOKEN = authData.token || pass;
+                        } catch (err) {
+                            showToast(`Gagal verifikasi Owner: ${err.message}`, "error");
+                            return;
+                        }
+                    } else {
+                        if (pass !== "seiya2026") {
+                            showToast("Passcode tidak valid (gunakan seiya2026 pada mode lokal).", "error");
+                            return;
+                        }
+                        OWNER_TOKEN = pass;
+                    }
+
+                    sessionStorage.setItem("SEIYA_V22_TOKEN", OWNER_TOKEN);
+                    document.getElementById("display-owner-name").textContent = ownerId;
+                    document.getElementById("auth-gate").classList.add("hidden");
+                    document.getElementById("app-shell").classList.remove("hidden");
+
+                    await refreshFromBackend(false);
+                    renderCurrentPage();
+                    showToast(`Selamat datang, ${ownerId}. Sistem siap dalam Manual Command Mode.`, "success");
+                });
+            }
+
+            const researchForm = document.getElementById("manual-research-form");
+            if (researchForm) {
+                researchForm.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    closeModal("research-modal");
+                    executeManualResearchCommand({
+                        platform: document.getElementById("cmd-platform").value,
+                        category: document.getElementById("cmd-category").value,
+                        keyword: document.getElementById("cmd-keyword").value
+                    });
+                });
+            }
+
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            if (mobileBtn) {
+                mobileBtn.addEventListener("click", () => {
+                    const sb = document.getElementById("sidebar");
+                    if (sb) sb.classList.toggle("-translate-x-full");
+                });
+            }
+
+            const savedToken = sessionStorage.getItem("SEIYA_V22_TOKEN");
+            if (savedToken) {
+                OWNER_TOKEN = savedToken;
+                document.getElementById("auth-gate").classList.add("hidden");
+                document.getElementById("app-shell").classList.remove("hidden");
+                await refreshFromBackend(false);
+                renderCurrentPage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "seiya-ai-clipper-studio",
+  "version": "2.2.0",
+  "description": "Private Cloud-Based AI Research & Clipping Script Office — Manual Command Mode",
+  "private": true,
+  "engines": {
+    "node": ">=18.x"
+  }
+}
